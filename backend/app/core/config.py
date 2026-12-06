@@ -18,6 +18,13 @@ class Settings(BaseSettings):
     # Needed only for live Google sign-in; tests use a mocked verifier.
     google_client_id: str = ""
     cors_origins: str = "http://localhost:5173"
+    # Resume intake limits
+    upload_dir: str = "./uploads"
+    max_upload_bytes: int = 5 * 1024 * 1024
+    max_resume_chars: int = 50_000
+    min_resume_chars: int = 50
+    max_pdf_pages: int = 15
+    max_resumes_per_user: int = 10
 
 
 @lru_cache

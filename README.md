@@ -16,3 +16,6 @@ API docs: http://localhost:8000/docs
 
 ## Endpoints so far
 `GET /health`, `POST /auth/google`, `GET /auth/me`, `PATCH /auth/me`, `DELETE /account`
+`POST /resumes` (file upload), `POST /resumes/text`, `GET /resumes`, `GET /resumes/{id}`, `DELETE /resumes/{id}`
+
+Uploads need consent first: call `PATCH /auth/me` with `{"consent": true}`.

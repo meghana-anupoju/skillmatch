@@ -4,3 +4,8 @@
 - 2026-12-06: Login failures return one generic 401 so callers cannot learn why verification failed.
 - 2026-12-06: Google verifier is injected as a dependency so tests never call Google.
 - 2026-12-06: AI design is classical NLP first; a deterministic engine scores (brief Sections 7 and 20).
+- 2026-12-06: Resumes need user consent first (403 otherwise).
+- 2026-12-06: Files are stored under generated names; the user's file name is kept only as metadata.
+- 2026-12-06: Other users' resumes return 404, not 403, so existence is not revealed.
+- 2026-12-06: Scanned/image-only PDFs rejected for now; OCR is out of scope for the MVP.
+- 2026-12-06: Limits: 5 MB, 15 PDF pages, 50,000 characters, 10 resumes per user (all configurable).

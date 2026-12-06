@@ -4,6 +4,10 @@ import os
 os.environ["JWT_SECRET"] = "test-secret-test-secret-test-secret-123"
 os.environ["DATABASE_URL"] = "sqlite://"
 os.environ["GOOGLE_CLIENT_ID"] = "test-client-id"
+import tempfile  # noqa: E402
+
+UPLOAD_ROOT = tempfile.mkdtemp(prefix="skillmatch-test-uploads-")
+os.environ["UPLOAD_DIR"] = UPLOAD_ROOT
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
@@ -27,6 +31,14 @@ def fake_verifier(token: str) -> GoogleIdentity:
     if token not in FAKE_USERS:
         raise GoogleTokenError("bad token")
     return FAKE_USERS[token]
+
+
+@pytest.fixture(autouse=True)
+def clean_uploads():
+    import shutil
+    yield
+    for child in os.listdir(UPLOAD_ROOT):
+        shutil.rmtree(os.path.join(UPLOAD_ROOT, child), ignore_errors=True)
 
 
 @pytest.fixture()
@@ -53,3 +65,9 @@ def login(client, token="token-alice-0001") -> dict:
     r = client.post("/auth/google", json={"id_token": token})
     assert r.status_code == 200, r.text
     return {"Authorization": f"Bearer {r.json()['access_token']}"}
+
+
+def login_with_consent(client, token="token-alice-0001") -> dict:
+    h = login(client, token)
+    assert client.patch("/auth/me", headers=h, json={"consent": True}).status_code == 200
+    return h

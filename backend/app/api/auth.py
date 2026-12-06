@@ -7,7 +7,9 @@ from sqlalchemy.orm import Session
 from app.api.deps import get_current_user, get_google_verifier
 from app.core.security import create_access_token
 from app.db import get_db
+from app.models.resume import Resume
 from app.models.user import User
+from app.services import storage
 from app.schemas.auth import GoogleLoginRequest, ProfileUpdate, TokenResponse, UserOut
 from app.services.google_verifier import GoogleTokenError
 
@@ -53,7 +55,10 @@ def update_me(body: ProfileUpdate, user: User = Depends(get_current_user),
 
 @router.delete("/account", status_code=status.HTTP_204_NO_CONTENT)
 def delete_account(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    """Deletes the user. Later phases extend this to resumes, files and all user data."""
+    """Deletes the user and everything they own: resume rows and stored files."""
+    for resume in db.scalars(select(Resume).where(Resume.user_id == user.id)).all():
+        db.delete(resume)  # explicit, because SQLite does not enforce ON DELETE CASCADE by default
+    storage.delete_user_dir(user.id)
     db.delete(user)
     db.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)

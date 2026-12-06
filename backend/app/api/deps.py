@@ -31,4 +31,11 @@ def get_current_user(
     return user
 
 
-__all__ = ["get_current_user", "get_google_verifier", "GoogleIdentity"]
+def require_consent(user: User = Depends(get_current_user)) -> User:
+    """Resume features need the user's consent first (brief Section 11)."""
+    if user.consent_at is None:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Consent is required before using resumes")
+    return user
+
+
+__all__ = ["get_current_user", "require_consent", "get_google_verifier", "GoogleIdentity"]
