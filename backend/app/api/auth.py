@@ -1,0 +1,59 @@
+from datetime import datetime, timezone
+
+from fastapi import APIRouter, Depends, HTTPException, Response, status
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.api.deps import get_current_user, get_google_verifier
+from app.core.security import create_access_token
+from app.db import get_db
+from app.models.user import User
+from app.schemas.auth import GoogleLoginRequest, ProfileUpdate, TokenResponse, UserOut
+from app.services.google_verifier import GoogleTokenError
+
+router = APIRouter()
+
+
+@router.post("/auth/google", response_model=TokenResponse)
+def google_login(body: GoogleLoginRequest, db: Session = Depends(get_db),
+                 verify=Depends(get_google_verifier)):
+    try:
+        identity = verify(body.id_token)
+    except GoogleTokenError:
+        # Do not reveal why verification failed.
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid Google token")
+    user = db.scalar(select(User).where(User.google_sub == identity.sub))
+    if user is None:
+        user = User(google_sub=identity.sub, email=identity.email, name=identity.name)
+        db.add(user)
+    else:
+        user.email, user.name = identity.email, identity.name
+    db.commit()
+    return TokenResponse(access_token=create_access_token(user.id), user=UserOut.model_validate(user))
+
+
+@router.get("/auth/me", response_model=UserOut)
+def me(user: User = Depends(get_current_user)):
+    return user
+
+
+@router.patch("/auth/me", response_model=UserOut)
+def update_me(body: ProfileUpdate, user: User = Depends(get_current_user),
+              db: Session = Depends(get_db)):
+    data = body.model_dump(exclude_unset=True)
+    if "target_role" in data:
+        user.target_role = data["target_role"]
+    if "college_year" in data:
+        user.college_year = data["college_year"]
+    if data.get("consent") is True and user.consent_at is None:
+        user.consent_at = datetime.now(timezone.utc)
+    db.commit()
+    return user
+
+
+@router.delete("/account", status_code=status.HTTP_204_NO_CONTENT)
+def delete_account(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Deletes the user. Later phases extend this to resumes, files and all user data."""
+    db.delete(user)
+    db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
