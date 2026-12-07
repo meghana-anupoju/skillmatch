@@ -55,6 +55,7 @@ def client():
             db.close()
 
     app = create_app()
+    app.state.Session = Session  # lets tests inspect the database directly
     app.dependency_overrides[get_db] = override_db
     app.dependency_overrides[get_google_verifier] = lambda: fake_verifier
     with TestClient(app) as c:

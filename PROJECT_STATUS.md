@@ -1,37 +1,39 @@
 # Project status
 
-**Current phase:** 3 (Skill intelligence) - backend done. Phases 1 and 2 also done. Frontend not started.
-**Last updated:** 6 December 2026
+**Current phase:** 4 (Match engine and roles) - backend done. Phases 1-3 also done. Frontend not started.
+**Last updated:** 7 December 2026
 
 ## Done
 - Phase 1: FastAPI app, settings from environment, User model, Google ID-token login, JWT sessions, profile and consent, account deletion, Alembic 0001, Docker files, CI file.
 - Phase 2: resume upload (PDF, DOCX, TXT) and paste, text extraction, consent first, private storage, list/get/delete, Alembic 0002.
-- Phase 3: skill taxonomy (160 skills, aliases, ambiguous-word rules), classical NLP extractor (section detection, alias matching, typo matching, evidence level, confidence), skills and profile_skills tables (Alembic 0003), API: analyze a resume, list/confirm/reject skills, add a skill by hand, skill search.
-- User choices are protected: confirmed stays confirmed, rejected is never resurrected, evidence can rise but never fall, no duplicates on re-analysis.
-- 64 automated tests passing (includes 16 extractor tests, 15 skills API tests, 1 evaluation guard, 3 documented known-limitation tests).
-- Deliberate code breaks (overwriting user choices, ambiguous words counted outside skills sections) made tests fail, so those tests do detect the faults.
-- End-to-end run on a real SQLite file (migrations 0001-0003 up, down, up) with a real PDF resume through a live server: 19 skills found, correct evidence levels, no false hits on "R&D".
+- Phase 3: skill taxonomy (160 skills), classical NLP extractor, profile skills API (suggest, confirm, reject, manual add, search), evaluation script, Alembic 0003.
+- Phase 4: 6 role templates, deterministic match engine, job-description parser, explanations built only from the score breakdown, match API, Alembic 0004.
+  - Score = 100 x sum(weight x credit) / sum(weight). Required weight 3, preferred 1. Credit: verified 1.0, project-backed 0.8, listed 0.6, missing 0. Exact fractions, rounded half-up, `formula_version` stored with every result.
+  - Only CONFIRMED skills count. Suggested skills do not, and are reported as `unconfirmed` so the user knows what to confirm.
+  - Job descriptions: required/preferred from headings and cue words ("must have", "nice to have", "is a plus"); About Us / Benefits sections ignored; ambiguous words need a skills context.
+  - A saved match is an immutable snapshot; later profile changes do not alter it.
+  - Roles are labelled `is_template` with a note that they are not live job listings.
+- 95 automated tests passing. Six deliberate code breaks (rounding, counting suggested skills, ignoring About/Benefits sections, changing the credit value, letting users read others' matches, required-vs-preferred rule) each made a test fail.
+- Two scores were worked out by hand and match the code (23 and 18). A live run on a real SQLite database with migrations 0001-0004 (up, down, up) gave 31 for a sample profile, which also matches a hand calculation (7.4 of 24 points).
 
-## Extraction quality (synthetic set: 60 generated resumes, baseline in docs/eval_baseline.json)
-Precision 1.00, recall 1.00, evidence accuracy 1.00.
-**These numbers are NOT real-world accuracy.** The test resumes were generated from the same skill list the extractor uses. They only guard against regressions. Real accuracy needs real, anonymized, hand-labeled resumes (see HUMAN_TASKS.md).
+## Extraction quality
+Synthetic set only (60 generated resumes, docs/eval_baseline.json): precision 1.00, recall 1.00. NOT real-world accuracy (see HUMAN_TASKS.md).
 
-## Known limits (each has a test that documents it)
-- Typos in short (6-letter) words such as "Pyhton" are not matched (precision over recall).
-- Ambiguous skills (Excel, R, Go, C, Swift, Express, Spring) count only inside a skills section, so "dashboard in Excel" in a project is missed.
-- A skill described but never named (for example REST described as "backend services over HTTP") is missed.
-- Resumes with no headings get "listed" evidence only (conservative).
-- Embedding similarity is NOT built (see DECISIONS.md).
-- Scanned or image-only resumes are rejected (no OCR).
+## Known limits
+- Role templates are the AI's best guess of typical requirements, not taken from real postings. They need your review.
+- Job-description parsing relies on headings and cue words; unusual layouts may mislabel required vs preferred.
+- Skills not in the taxonomy are invisible to matching.
+- Phase 3 limits still apply (short-word typos, ambiguous words outside skills sections, skills described but not named).
+- No free-tier limit on matches yet (planned for Phase 9).
+- Verification (Phase 6) will add the "verified" evidence level; until then scores top out at 80 unless skills are project-backed everywhere (max credit 0.8).
 
 ## UNVERIFIED (not proven to work)
 - Live Google sign-in (mocked verifier only), docker-compose, PostgreSQL, GitHub Actions run.
-- Real-world resumes: only generated resumes and one generated PDF were tested.
-- rapidfuzz install on Python 3.13 (tested here on 3.12).
-- Taxonomy quality: written by the AI, not yet reviewed by the owner.
+- Real resumes and real job posts: only generated text and one sample job post were tested.
+- Taxonomy and role templates: not yet reviewed by the owner.
 
 ## How to run
-See README.md. New dependency: rapidfuzz. Run `pip install -r requirements-dev.txt`, `alembic upgrade head`, `pytest -q`. Evaluation: `python -m app.eval.evaluate`.
+See README.md. No new dependencies. Run `alembic upgrade head` then `pytest -q` (expect 95 passed).
 
 ## Exact next step
-Owner reviews the taxonomy (app/data/skills_taxonomy.txt) and sends 10 or more anonymized real resumes for a hand-labeled test set. Then Phase 4: role templates and the deterministic match engine (see scoring-engine rules in the brief, Section 7).
+Owner reviews role templates (backend/app/data/roles.txt) and tries 3 real job posts. Then Phase 5: gap analysis and roadmap (ranked gaps already come from the match result; add the curated resource library, roadmap steps and step status).

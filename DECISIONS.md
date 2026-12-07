@@ -16,3 +16,9 @@
 - 2026-12-06: Analysis never overwrites user choices. Evidence level may rise but never falls.
 - 2026-12-06: Profile skills belong to the user, not to a resume. Deleting a resume keeps the profile skills; deleting the account removes everything.
 - 2026-12-06: Manual skill entry must resolve to a skill in the taxonomy (no free-text custom skills yet).
+- 2026-12-07: Only confirmed skills count towards the score. Suggested skills are shown as "unconfirmed" so scores stay explainable and the user stays in control.
+- 2026-12-07: Scoring uses exact fractions and half-up rounding (not Python's round) so results are identical on every machine.
+- 2026-12-07: Explanations are template text built from the breakdown only; a test checks every number in them exists in the breakdown. No LLM is used.
+- 2026-12-07: Six role templates chosen as defaults (Data Analyst, ML Engineer, Backend, Frontend, Full-Stack, Cloud/DevOps). Owner may change them by editing data/roles.txt.
+- 2026-12-07: A match result is a stored snapshot; it is never recalculated when the profile changes.
+- 2026-12-07: Job-description sections like About Us and Benefits are ignored so company-tech mentions do not become requirements.

@@ -8,3 +8,5 @@
 - [ ] Review app/data/skills_taxonomy.txt: add missing skills for your target roles, fix wrong categories, add aliases students really write
 - [ ] Collect 10-20 real resumes with permission, remove names/phones/emails, and hand-label the skills in each (needed for real accuracy numbers)
 - [ ] Try the analyzer on your own resume and 3 friends' resumes (PDF and DOCX); note any skills it missed or invented
+- [ ] Review backend/app/data/roles.txt: do the required and preferred skills match what real fresher job posts ask for? Edit freely (skill names must exist in the taxonomy; tests check this)
+- [ ] Copy 3 real job posts (for roles you want) into POST /matches and check the required/preferred split and the score make sense; send me anything that looks wrong

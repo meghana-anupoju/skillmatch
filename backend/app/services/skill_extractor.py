@@ -62,10 +62,11 @@ def _heading(line: str):
     return sec, rest
 
 
-def extract_skills(text: str, taxonomy: Taxonomy | None = None) -> list[ExtractedSkill]:
+def extract_skills(text: str, taxonomy: Taxonomy | None = None,
+                   default_section: str = "other") -> list[ExtractedSkill]:
     tx = taxonomy or get_taxonomy()
     found: dict[str, ExtractedSkill] = {}
-    section = "other"
+    section = default_section
 
     def record(skill, match_type, matched, sec):
         e = found.get(skill.name)

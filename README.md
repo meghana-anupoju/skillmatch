@@ -20,6 +20,8 @@ API docs: http://localhost:8000/docs
 
 `POST /resumes/{id}/analyze`, `GET /profile/skills` (optional `?status=`), `PATCH /profile/skills/{id}`, `POST /profile/skills`, `GET /skills/search?q=`
 
+`GET /roles`, `GET /roles/{id}`, `POST /matches` (send `role_id` or `job_description`), `GET /matches`, `GET /matches/{id}`
+
 Uploads need consent first: call `PATCH /auth/me` with `{"consent": true}`.
 
 ## Skill extraction quality

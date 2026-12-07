@@ -1,0 +1,8 @@
+# Role TEMPLATES (typical requirements, NOT live job listings)
+# Name|short description|required skills ; separated|preferred skills ; separated
+Data Analyst|Turns data into answers with SQL, spreadsheets, Python and dashboards.|SQL;Excel;Python;Data Analysis;Data Visualization;Statistics|Pandas;Power BI;Tableau;NumPy;Matplotlib;Data Cleaning
+ML Engineer|Builds and ships machine learning models.|Python;Machine Learning;scikit-learn;Pandas;NumPy;Deep Learning;Git|TensorFlow;PyTorch;Docker;MLOps;SQL;Natural Language Processing;Computer Vision;AWS
+Backend Developer|Builds APIs and services (Python-leaning template; Java or Node roles will differ).|Python;SQL;REST API;Git;Data Structures;Object-Oriented Programming|FastAPI;Django;Docker;PostgreSQL;Redis;Microservices;CI/CD;Linux
+Frontend Developer|Builds the interfaces people use in the browser.|HTML;CSS;JavaScript;React;Git;Responsive Design|TypeScript;Tailwind CSS;Redux;Next.js;REST API;Figma;Jest
+Full-Stack Developer|Builds both the interface and the server behind it.|HTML;CSS;JavaScript;React;Node.js;SQL;REST API;Git|TypeScript;MongoDB;PostgreSQL;Docker;Express.js;CI/CD
+Cloud/DevOps Engineer|Keeps software running: servers, pipelines and monitoring.|Linux;Docker;Git;CI/CD;AWS;Bash|Kubernetes;Terraform;Microsoft Azure;Google Cloud;Jenkins;GitHub Actions;Ansible;Prometheus;Grafana;Python
