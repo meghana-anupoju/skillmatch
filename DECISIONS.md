@@ -22,3 +22,8 @@
 - 2026-12-07: Six role templates chosen as defaults (Data Analyst, ML Engineer, Backend, Frontend, Full-Stack, Cloud/DevOps). Owner may change them by editing data/roles.txt.
 - 2026-12-07: A match result is a stored snapshot; it is never recalculated when the profile changes.
 - 2026-12-07: Job-description sections like About Us and Benefits are ignored so company-tech mentions do not become requirements.
+- 2026-12-07: The learning library lives in a plain text file (data/resources.txt), not in the database, so it is easy to review and every change is visible in Git. Saved roadmap steps are copies.
+- 2026-12-07: Library links are mostly official documentation pages, plus mini-projects written without links. Nothing is marked reviewed until the owner says so. A link checker is provided because links cannot be verified from the build environment.
+- 2026-12-07: A roadmap covers the top 3 gaps (configurable in engine/roadmap.py) so the plan stays achievable in a few weeks.
+- 2026-12-07: Completing a step never changes the match score. Evidence comes from the resume (project-backed) or verification, not from self-reported progress.
+- 2026-12-07: When the library has nothing for a gap the plan says so (uncovered) rather than inventing a generic step.

@@ -10,3 +10,6 @@
 - [ ] Try the analyzer on your own resume and 3 friends' resumes (PDF and DOCX); note any skills it missed or invented
 - [ ] Review backend/app/data/roles.txt: do the required and preferred skills match what real fresher job posts ask for? Edit freely (skill names must exist in the taxonomy; tests check this)
 - [ ] Copy 3 real job posts (for roles you want) into POST /matches and check the required/preferred split and the score make sense; send me anything that looks wrong
+- [ ] Run `python -m app.eval.check_links` on your computer (needs internet) and fix or replace every FAIL line in backend/app/data/resources.txt
+- [ ] Review each learning resource and mini-project (is it good for a fresher? is the hour estimate fair?). When happy, add `|yes` at the end of that line
+- [ ] Add resources for any role skills you care about that are missing, and alternatives for popular skills (for example a Hindi or Telugu learning resource)

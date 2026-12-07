@@ -22,7 +22,12 @@ API docs: http://localhost:8000/docs
 
 `GET /roles`, `GET /roles/{id}`, `POST /matches` (send `role_id` or `job_description`), `GET /matches`, `GET /matches/{id}`
 
+`POST /matches/{id}/roadmap` (body `{"hours_per_week": 6}`), `GET /roadmaps`, `GET /roadmaps/{id}`, `PATCH /roadmap-steps/{id}`, `GET /resources?skill=`
+
 Uploads need consent first: call `PATCH /auth/me` with `{"consent": true}`.
 
 ## Skill extraction quality
 `python -m app.eval.evaluate` runs the synthetic evaluation (regression guard, not real accuracy). The skill list is `backend/app/data/skills_taxonomy.txt`.
+
+## Learning resources
+The library is `backend/app/data/resources.txt`. All entries are unreviewed. Check the links with `python -m app.eval.check_links`.

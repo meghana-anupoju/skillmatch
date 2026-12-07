@@ -1,0 +1,118 @@
+# Curated learning library. EVERY entry is unreviewed until the owner checks it.
+# Skill|kind (learn or project)|estimated hours|title|url (may be empty)|description
+# Links were written from memory and are NOT verified. Run: python -m app.eval.check_links
+# Projects must contain "Done when:" so progress is checkable.
+SQL|learn|8|SQLBolt interactive SQL lessons|https://sqlbolt.com/|Short interactive lessons from SELECT to joins and aggregates.
+SQL|project|6|Query a sales database||Load a small sales CSV into SQLite or PostgreSQL and answer 10 business questions using joins, GROUP BY and one subquery. Done when: all 10 queries are saved in one file with the answers written beside them.
+Excel|learn|6|Microsoft Excel training||Search for "Excel video training Microsoft Support" and cover formulas, XLOOKUP, PivotTables and charts.
+Excel|project|5|Monthly budget dashboard||Build a workbook with a PivotTable, two charts and a slicer from a month of sample expenses. Done when: changing the slicer updates both charts and the file has a short how-to note.
+Python|learn|12|The Python Tutorial|https://docs.python.org/3/tutorial/|Official tutorial: data types, control flow, functions, modules and files.
+Python|project|8|Command-line expense tracker||Build a CLI that adds and lists expenses and saves them to a JSON file, with 5 unit tests. Done when: the tests pass and the README shows three example commands.
+Data Analysis|learn|10|Kaggle Learn courses|https://www.kaggle.com/learn|Take the Pandas and Data Cleaning micro-courses and practise on the built-in exercises.
+Data Analysis|project|10|Public dataset analysis report||Pick a public dataset, ask 3 questions, answer them with tables and charts, and write a one-page findings summary. Done when: the notebook runs top to bottom and the summary states each answer in one sentence.
+Data Visualization|learn|6|Kaggle Learn data visualization|https://www.kaggle.com/learn/data-visualization|Charts with Python: line, bar, scatter and heatmaps.
+Data Visualization|project|5|One dataset, four charts||Make four charts of one dataset, each answering a different question, with titles and labelled axes. Done when: each chart has a one-sentence takeaway and a classmate can state the point without help.
+Statistics|learn|10|Khan Academy statistics and probability|https://www.khanacademy.org/math/statistics-probability|Mean, spread, probability, sampling, confidence intervals and hypothesis tests.
+Statistics|project|6|A/B test analysis||Take a small A/B test dataset, compute the difference and a confidence interval, and decide which version wins. Done when: your write-up explains the result in plain language and states the uncertainty.
+Pandas|learn|5|10 minutes to pandas|https://pandas.pydata.org/docs/user_guide/10min.html|Official quick tour of loading, selecting, grouping and merging data.
+Pandas|project|6|Clean and summarise a messy CSV||Clean a messy CSV (missing values, duplicates, mixed formats) and produce a grouped summary table. Done when: a script reproduces the clean file from the raw one and a short note lists every fix.
+Power BI|learn|8|Power BI documentation|https://learn.microsoft.com/en-us/power-bi/|Get-started guides for Power BI Desktop: loading data, modelling and report building.
+Power BI|project|8|Sales report in Power BI||Build a two-page report with filters from a sample sales dataset. Done when: a slicer changes every visual and you can explain each visual in one sentence.
+Tableau|learn|8|Tableau Get Started tutorial|https://help.tableau.com/current/guides/get-started-tutorial/en-us/get-started-tutorial-home.htm|Official step-by-step beginner guide on connecting data, charts and dashboards.
+Tableau|project|6|Public dashboard||Build one dashboard from a public dataset with a filter and a tooltip. Done when: the dashboard is published or exported and the questions it answers are listed beside it.
+NumPy|learn|5|NumPy absolute beginners guide|https://numpy.org/doc/stable/user/absolute_beginners.html|Arrays, indexing, maths on arrays and broadcasting.
+NumPy|project|4|Linear regression from scratch||Fit a line to sample data using only NumPy (no scikit-learn). Done when: your coefficients match scikit-learn's on the same data.
+Matplotlib|learn|4|Matplotlib documentation|https://matplotlib.org/stable/|Use the quick-start guide for figures, axes and common plot types.
+Matplotlib|project|3|Plot gallery for one dataset||Create a line, bar and scatter plot with titles, labels and a legend. Done when: the figures are saved as image files and the script regenerates them.
+Data Cleaning|learn|5|Kaggle Learn data cleaning|https://www.kaggle.com/learn/data-cleaning|Missing values, scaling, parsing dates, character encodings and inconsistent data.
+Data Cleaning|project|5|Cleaning checklist on a real dataset||Clean a real-world dataset and keep a log of each problem and its fix. Done when: the log lists at least 8 issues and the clean file passes simple validation checks.
+Machine Learning|learn|10|Kaggle Intro to Machine Learning|https://www.kaggle.com/learn/intro-to-machine-learning|Models, validation, overfitting and random forests with hands-on exercises.
+Machine Learning|project|10|Predict house prices or churn||Train and compare two models on a public dataset, with a train/test split. Done when: your report shows both scores, the better model and one idea for improving it.
+scikit-learn|learn|6|scikit-learn getting started|https://scikit-learn.org/stable/getting_started.html|Estimators, pipelines, fitting, predicting and evaluating.
+scikit-learn|project|6|Classifier with a pipeline||Build a scikit-learn Pipeline (preprocessing plus model) and cross-validate it. Done when: the pipeline saves to a file and reloads to give the same predictions.
+Deep Learning|learn|10|Kaggle Intro to Deep Learning|https://www.kaggle.com/learn/intro-to-deep-learning|Neural networks, training, dropout and batch normalisation.
+Deep Learning|project|10|Image or text classifier||Train a small neural network on a standard dataset and plot training versus validation loss. Done when: you can explain what the loss curves show and one thing you changed to improve them.
+Git|learn|6|Pro Git book|https://git-scm.com/book/en/v2|Chapters 1 to 3 cover commits, branches and merging.
+Git|project|4|Branch, merge and resolve a conflict||Create a repository, make a branch, create a merge conflict on purpose and resolve it. Done when: the history shows the merge and the repository is pushed to GitHub.
+TensorFlow|learn|8|TensorFlow tutorials|https://www.tensorflow.org/tutorials|Beginner quickstart and the image classification tutorial.
+TensorFlow|project|8|Fashion classifier with Keras||Train a classifier on a standard image dataset and save the model. Done when: the saved model loads and predicts on three images you supply.
+PyTorch|learn|8|PyTorch learn the basics|https://pytorch.org/tutorials/beginner/basics/intro.html|Tensors, datasets, models, training loops and saving.
+PyTorch|project|8|Training loop from scratch||Write a PyTorch training and evaluation loop on a small dataset. Done when: it logs loss and accuracy per epoch and you can run it with a different learning rate from the command line.
+Docker|learn|6|Docker get started|https://docs.docker.com/get-started/|Images, containers, volumes and Compose.
+Docker|project|5|Containerise an API||Write a Dockerfile for a small web API and run it with a port mapping. Done when: a fresh machine can run it with one docker run command from your README.
+MLOps|learn|6|MLOps principles|https://ml-ops.org/|Overview of the lifecycle: data, training, deployment and monitoring.
+MLOps|project|8|Serve and track a model||Wrap a trained model in an API and log each prediction request to a file. Done when: the API returns predictions and a script summarises the logged requests.
+Natural Language Processing|learn|10|Hugging Face NLP course|https://huggingface.co/learn/nlp-course|Tokenisation, transformers and fine-tuning for text tasks.
+Natural Language Processing|project|8|Sentiment classifier||Build a text classifier on a public review dataset. Done when: you report accuracy on held-out data and list three examples it gets wrong.
+Computer Vision|learn|8|Kaggle Computer Vision course|https://www.kaggle.com/learn/computer-vision|Convolutions, feature maps, pooling and data augmentation.
+Computer Vision|project|8|Image classification app||Train an image classifier and serve it with a simple upload page. Done when: you can upload a photo and see a prediction with its confidence.
+AWS|learn|8|AWS getting started resources|https://aws.amazon.com/getting-started/|Beginner guides and hands-on tutorials for core services.
+AWS|project|6|Static website on S3||Host a static site on S3 and keep the files in sync from a script. Done when: the site loads from its public URL and you can describe its cost and permissions.
+REST API|learn|5|RESTful API guide|https://restfulapi.net/|Resources, HTTP methods, status codes and versioning.
+REST API|project|8|CRUD API with tests||Build an API with create, read, update and delete endpoints, validation and 8 tests. Done when: the tests pass and the endpoints are documented with example requests.
+Data Structures|learn|12|CS50x Introduction to Computer Science|https://cs50.harvard.edu/x/|Lectures on arrays, linked lists, hash tables and trees.
+Data Structures|project|8|Implement core structures||Implement a stack, queue, linked list and hash map yourself with tests. Done when: every operation has a test and you can state each one's time complexity.
+Object-Oriented Programming|learn|5|Python classes tutorial|https://docs.python.org/3/tutorial/classes.html|Classes, inheritance and methods in Python.
+Object-Oriented Programming|project|6|Library management system||Model books, members and loans with classes and inheritance. Done when: your tests cover borrowing, returning and a late fee rule.
+FastAPI|learn|6|FastAPI tutorial|https://fastapi.tiangolo.com/tutorial/|Routes, request validation, dependencies and automatic docs.
+FastAPI|project|8|Notes API with authentication||Build a notes API with login and per-user data. Done when: one user cannot read another user's notes and tests prove it.
+Django|learn|8|Django tutorial|https://docs.djangoproject.com/en/stable/intro/tutorial01/|Official polls tutorial: models, views, templates and admin.
+Django|project|10|Blog with comments||Build a blog with accounts and comments. Done when: only the author can edit a post and it runs from a fresh clone using your README.
+PostgreSQL|learn|6|PostgreSQL tutorial|https://www.postgresql.org/docs/current/tutorial.html|Official tutorial: tables, queries, joins and transactions.
+PostgreSQL|project|6|Design a normalised schema||Design a schema for a small app with at least 4 related tables, foreign keys and indexes. Done when: you can show an EXPLAIN plan using an index for one slow query.
+Redis|learn|4|Redis getting started|https://redis.io/docs/latest/get-started/|Core data types and simple use cases.
+Redis|project|4|Cache an API response||Add Redis caching with an expiry to a slow endpoint. Done when: the second request is measurably faster and the cache expires as set.
+Microservices|learn|5|microservices.io patterns|https://microservices.io/|Patterns for splitting and connecting services.
+Microservices|project|10|Two services talking over HTTP||Build two small services that call each other, each with its own Dockerfile. Done when: docker compose starts both and one request passes through both.
+CI/CD|learn|5|GitHub Actions documentation|https://docs.github.com/en/actions|Workflows that run tests and deployments on every push.
+CI/CD|project|4|Pipeline that runs tests||Add a pipeline to a repository that runs tests on every push and fails on errors. Done when: a deliberately broken commit turns the pipeline red and a fix turns it green.
+Linux|learn|8|Linux Journey|https://linuxjourney.com/|Files, permissions, processes, users and basic shell commands.
+Linux|project|5|Set up a small server||Install a Linux VM or WSL, create a user, set file permissions and schedule a cron job. Done when: the job runs on schedule and you can explain each permission you set.
+HTML|learn|6|MDN web development basics|https://developer.mozilla.org/en-US/docs/Learn_web_development|Structure, semantics, forms and accessibility basics.
+HTML|project|5|Semantic personal page||Build a page with a header, navigation, main content, a form and a footer. Done when: it passes an HTML validator and works with only the keyboard.
+CSS|learn|8|MDN CSS learning path|https://developer.mozilla.org/en-US/docs/Learn_web_development|Selectors, the box model, flexbox and grid.
+CSS|project|6|Recreate a real page layout||Rebuild a layout from a website you like using flexbox and grid. Done when: the layout matches the original at desktop width and you can explain your use of flexbox versus grid.
+JavaScript|learn|12|The Modern JavaScript Tutorial|https://javascript.info/|Language basics, functions, objects, promises and the DOM.
+JavaScript|project|6|To-do app without a framework||Build a to-do app in plain JavaScript that saves tasks in the browser. Done when: tasks persist after a refresh and you can add, complete and delete them.
+React|learn|10|React official learn|https://react.dev/learn|Components, state, props and effects.
+React|project|10|Weather or movie search app||Build a small app that fetches from a public API with loading and error states. Done when: the app handles a failed request gracefully and has a README with a screenshot.
+Responsive Design|learn|4|MDN responsive design|https://developer.mozilla.org/en-US/docs/Learn_web_development|Media queries, flexible layouts and mobile-first thinking.
+Responsive Design|project|4|Make a page work on a phone||Make an existing page work at 380px, 768px and 1280px wide. Done when: nothing scrolls sideways at any width and text stays readable.
+TypeScript|learn|6|TypeScript handbook|https://www.typescriptlang.org/docs/handbook/intro.html|Types, interfaces, generics and narrowing.
+TypeScript|project|6|Convert a JavaScript project||Convert a small JavaScript project to TypeScript with strict mode on. Done when: it compiles with no errors and no use of any.
+Tailwind CSS|learn|4|Tailwind CSS documentation|https://tailwindcss.com/docs|Utility classes, responsive variants and customisation.
+Tailwind CSS|project|4|Landing page with Tailwind||Build a responsive landing page using only Tailwind utilities. Done when: it works at phone and desktop widths with no custom CSS file beyond the Tailwind import.
+Redux|learn|6|Redux essentials tutorial|https://redux.js.org/tutorials/essentials/part-1-overview-concepts|Store, slices, actions and async logic.
+Redux|project|6|Shopping cart state||Add a shopping cart to a small React app using Redux Toolkit. Done when: cart totals update across pages and reload correctly from saved state.
+Next.js|learn|8|Learn Next.js|https://nextjs.org/learn|Routing, data fetching and deployment in the official course.
+Next.js|project|8|Blog with dynamic routes||Build a blog with a dynamic route per post. Done when: each post has its own URL and the site is deployed with a public link.
+Figma|learn|5|Figma help centre|https://help.figma.com/hc/en-us|Frames, auto layout, components and prototyping.
+Figma|project|5|Design three mobile screens||Design three connected screens of an app using components and auto layout. Done when: the prototype can be clicked through and a friend completes one task without help.
+Jest|learn|4|Jest getting started|https://jestjs.io/docs/getting-started|Test files, matchers, mocks and coverage.
+Jest|project|4|Test a utility module||Write at least 10 Jest tests for a small module, including edge cases. Done when: all tests pass and the coverage report shows 80 percent or more.
+Node.js|learn|8|Learn Node.js|https://nodejs.org/en/learn|Modules, asynchronous code, the file system and HTTP.
+Node.js|project|8|Command-line tool and small server||Build a Node command-line tool and a small HTTP server. Done when: both have a README with usage examples and basic error handling.
+MongoDB|learn|6|MongoDB University|https://learn.mongodb.com/|Free courses on documents, queries and indexes.
+MongoDB|project|6|Notes database||Store notes in MongoDB with create, read, update and delete operations. Done when: a script seeds sample data and queries return the expected results.
+Express.js|learn|5|Express getting started|https://expressjs.com/en/starter/installing.html|Routing, middleware and error handling.
+Express.js|project|8|REST API with Express||Build an API with routes, middleware and input validation. Done when: invalid input returns clear errors and 8 tests pass.
+Bash|learn|6|Bash Guide for Beginners|https://tldp.org/LDP/Bash-Beginners-Guide/html/|Variables, conditions, loops and scripts.
+Bash|project|4|Backup script||Write a script that backs up a folder with a date in the name and deletes backups older than 7 days. Done when: it runs from cron and you have tested it on sample files.
+Kubernetes|learn|10|Kubernetes basics tutorial|https://kubernetes.io/docs/tutorials/kubernetes-basics/|Pods, deployments, services and scaling.
+Kubernetes|project|8|Deploy an app locally||Deploy a containerised app to a local cluster with 2 replicas and a service. Done when: killing one pod leaves the app available and you can show it.
+Terraform|learn|8|HashiCorp Terraform tutorials|https://developer.hashicorp.com/terraform/tutorials|Providers, resources, variables, state and modules.
+Terraform|project|6|Provision cloud resources as code||Create a storage bucket or a virtual machine with Terraform. Done when: terraform destroy removes it cleanly and the code is in a repository.
+Microsoft Azure|learn|8|Azure documentation|https://learn.microsoft.com/en-us/azure/|Fundamentals and getting-started guides for core services.
+Microsoft Azure|project|6|Deploy a web app to Azure||Deploy a small web app to Azure App Service. Done when: it is reachable on a public URL and you can describe its pricing tier.
+Google Cloud|learn|8|Google Cloud training|https://cloud.google.com/learn/training|Fundamentals and hands-on labs.
+Google Cloud|project|6|Cloud Run deployment||Deploy a containerised service to Cloud Run. Done when: a public URL serves your app and you can explain how it scales.
+Jenkins|learn|6|Jenkins tutorials|https://www.jenkins.io/doc/tutorials/|Pipelines, agents and build triggers.
+Jenkins|project|6|Build and test pipeline||Create a Jenkins pipeline that builds, tests and archives a small project. Done when: a failing test stops the pipeline and the pipeline file is in the repository.
+GitHub Actions|learn|5|GitHub Actions documentation|https://docs.github.com/en/actions|Workflows, jobs, secrets and reusable actions.
+GitHub Actions|project|4|Test and lint workflow||Create a workflow that runs tests and a linter on pull requests. Done when: a pull request shows the checks and a failing check blocks your merge rule.
+Ansible|learn|6|Ansible getting started|https://docs.ansible.com/ansible/latest/getting_started/index.html|Inventories, playbooks and modules.
+Ansible|project|5|Playbook that configures a server||Write a playbook that installs a package and deploys a config file. Done when: running it twice changes nothing the second time.
+Prometheus|learn|5|Prometheus overview|https://prometheus.io/docs/introduction/overview/|Metrics, scraping, queries and alerts.
+Prometheus|project|5|Monitor a small service||Expose metrics from a small service and scrape them with Prometheus. Done when: a query shows request counts and one alert rule fires in a test.
+Grafana|learn|4|Grafana getting started|https://grafana.com/docs/grafana/latest/getting-started/|Data sources, panels and dashboards.
+Grafana|project|4|Dashboard for service metrics||Build a Grafana dashboard with at least 4 panels from Prometheus data. Done when: the dashboard JSON is saved in your repository and the panels update live.

@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import auth, matches, resumes, skills
+from app.api import auth, matches, resumes, roadmaps, skills
 from app.core.config import get_settings
 
 
@@ -24,6 +24,7 @@ def create_app() -> FastAPI:
     app.include_router(resumes.router)
     app.include_router(skills.router)
     app.include_router(matches.router)
+    app.include_router(roadmaps.router)
     return app
 
 
