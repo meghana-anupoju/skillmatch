@@ -8,6 +8,7 @@ from app.api.deps import get_current_user, get_google_verifier
 from app.core.security import create_access_token
 from app.db import get_db
 from app.models.resume import Resume
+from app.models.skill import ProfileSkill
 from app.models.user import User
 from app.services import storage
 from app.schemas.auth import GoogleLoginRequest, ProfileUpdate, TokenResponse, UserOut
@@ -58,6 +59,8 @@ def delete_account(user: User = Depends(get_current_user), db: Session = Depends
     """Deletes the user and everything they own: resume rows and stored files."""
     for resume in db.scalars(select(Resume).where(Resume.user_id == user.id)).all():
         db.delete(resume)  # explicit, because SQLite does not enforce ON DELETE CASCADE by default
+    for ps in db.scalars(select(ProfileSkill).where(ProfileSkill.user_id == user.id)).all():
+        db.delete(ps)
     storage.delete_user_dir(user.id)
     db.delete(user)
     db.commit()

@@ -1,0 +1,163 @@
+# category|Canonical name|aliases separated by ;
+# alias suffix:  *  = case-sensitive and only counted inside a skills section (ambiguous words)
+#                !  = case-sensitive, counted in any section
+languages|Python|python3
+languages|Java|core java
+languages|JavaScript|JS!;ecmascript;es6
+languages|TypeScript|TS!
+languages|C++|cpp
+languages|C#|csharp;c sharp
+languages|C|C*
+languages|Go|Go*;golang
+languages|Rust|Rust!
+languages|Kotlin
+languages|Swift|Swift*
+languages|PHP
+languages|Ruby
+languages|R|R*;r programming
+languages|MATLAB
+languages|Scala
+languages|Dart|Dart!
+languages|Bash|shell scripting;shell script
+languages|SQL|structured query language;t-sql;pl/sql
+languages|HTML|html5
+languages|CSS|css3
+frontend|React|react.js;reactjs;react js
+frontend|Angular|angularjs
+frontend|Vue.js|vue;vuejs
+frontend|Next.js|nextjs
+frontend|Tailwind CSS|tailwind;tailwindcss
+frontend|Bootstrap
+frontend|Redux
+frontend|jQuery
+frontend|Flutter
+frontend|React Native
+frontend|Responsive Design|responsive web design
+backend|Node.js|node;nodejs;node js
+backend|Express.js|expressjs;Express*
+backend|FastAPI|fast api
+backend|Flask
+backend|Django
+backend|Spring Boot|springboot;Spring*
+backend|ASP.NET|.net;dotnet;asp.net core;.net core
+backend|REST API|rest;restful api;rest apis;restful apis;restful services
+backend|GraphQL
+backend|Microservices|microservice
+backend|gRPC
+backend|WebSockets|websocket
+databases|MySQL
+databases|PostgreSQL|postgres;postgre
+databases|MongoDB|mongo
+databases|SQLite
+databases|Redis
+databases|Oracle Database|oracle db;oracle
+databases|Firebase
+databases|SQL Server|mssql;ms sql server;microsoft sql server
+databases|Elasticsearch|elastic search
+databases|Cassandra
+databases|DynamoDB
+databases|NoSQL|no sql
+databases|DBMS|database management system;database management systems
+data|Pandas
+data|NumPy
+data|Matplotlib
+data|Seaborn
+data|Data Analysis|data analytics
+data|Data Visualization|data viz
+data|Statistics|statistical analysis
+data|Feature Engineering
+data|Power BI|powerbi
+data|Tableau
+data|Excel|Excel*;ms excel;microsoft excel;advanced excel
+data|Apache Spark|pyspark;Spark!
+data|Hadoop
+data|Apache Kafka|kafka
+data|Apache Airflow|airflow
+data|ETL|etl pipelines;etl pipeline
+data|Data Warehousing|data warehouse
+data|Jupyter|jupyter notebook;jupyter notebooks
+data|Data Cleaning|data preprocessing;data wrangling
+ai-ml|Machine Learning|ML!
+ai-ml|Deep Learning
+ai-ml|Artificial Intelligence|AI!
+ai-ml|Natural Language Processing|NLP!;nlp
+ai-ml|Computer Vision
+ai-ml|scikit-learn|sklearn;scikit learn
+ai-ml|TensorFlow
+ai-ml|PyTorch
+ai-ml|Keras
+ai-ml|OpenCV
+ai-ml|spaCy
+ai-ml|NLTK
+ai-ml|Hugging Face|huggingface;hugging face transformers
+ai-ml|Generative AI|genai;gen ai
+ai-ml|Large Language Models|llm;llms
+ai-ml|LangChain
+ai-ml|RAG|retrieval augmented generation;retrieval-augmented generation
+ai-ml|Prompt Engineering
+ai-ml|Neural Networks|neural network
+ai-ml|MLOps
+ai-ml|Reinforcement Learning
+ai-ml|Time Series Analysis|time series
+cloud-devops|AWS|amazon web services
+cloud-devops|Microsoft Azure|azure
+cloud-devops|Google Cloud|gcp;google cloud platform
+cloud-devops|Docker
+cloud-devops|Kubernetes|k8s
+cloud-devops|Terraform
+cloud-devops|Jenkins
+cloud-devops|GitHub Actions
+cloud-devops|CI/CD|cicd;ci cd
+cloud-devops|Linux
+cloud-devops|Nginx
+cloud-devops|Ansible
+cloud-devops|Prometheus
+cloud-devops|Grafana
+cloud-devops|AWS Lambda|lambda functions
+cloud-devops|Amazon S3
+cloud-devops|Amazon EC2|ec2
+cloud-devops|Serverless
+tools|Git
+tools|GitHub
+tools|GitLab
+tools|Jira
+tools|Figma
+tools|Postman
+tools|VS Code|visual studio code
+testing|Selenium
+testing|Pytest
+testing|JUnit
+testing|Cypress
+testing|Jest
+testing|Manual Testing
+testing|Test Automation|automation testing
+testing|API Testing
+testing|Unit Testing|unit tests
+security|Cybersecurity|cyber security
+security|Penetration Testing|pentesting
+security|Wireshark
+security|Cryptography
+security|OWASP
+cs-fundamentals|Data Structures|data structures and algorithms;dsa
+cs-fundamentals|Algorithms|algorithm
+cs-fundamentals|Object-Oriented Programming|oop;oops;object oriented programming;object-oriented programming
+cs-fundamentals|Operating Systems
+cs-fundamentals|Computer Networks|networking
+cs-fundamentals|System Design
+cs-fundamentals|Design Patterns
+cs-fundamentals|Agile|scrum
+mobile|Android Development|android
+mobile|Android Studio
+mobile|Jetpack Compose
+embedded|Embedded Systems|embedded c
+embedded|IoT|internet of things
+embedded|Arduino
+embedded|Raspberry Pi
+embedded|Verilog
+embedded|VLSI
+embedded|Microcontrollers|microcontroller
+other|Blockchain
+other|Solidity
+other|Web Scraping|beautifulsoup;scrapy
+other|Streamlit
+other|Gradio

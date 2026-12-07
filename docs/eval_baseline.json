@@ -1,0 +1,13 @@
+{
+  "extractor_version": "1.0.0",
+  "resumes": 60,
+  "seed": 1234,
+  "precision": 1.0,
+  "recall": 1.0,
+  "evidence_accuracy": 1.0,
+  "true_positives": 622,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "top_false_positives": {},
+  "top_false_negatives": {}
+}

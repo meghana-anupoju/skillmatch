@@ -9,3 +9,10 @@
 - 2026-12-06: Other users' resumes return 404, not 403, so existence is not revealed.
 - 2026-12-06: Scanned/image-only PDFs rejected for now; OCR is out of scope for the MVP.
 - 2026-12-06: Limits: 5 MB, 15 PDF pages, 50,000 characters, 10 resumes per user (all configurable).
+- 2026-12-06: Phase 3 uses its own phrase matcher (regex plus rapidfuzz) instead of spaCy. Fewer and lighter dependencies, easier install on any Python version, lower hosting memory, and the behaviour is easier to test. spaCy can be added later behind the same function.
+- 2026-12-06: Embedding similarity is deferred. Add it only if evaluation on real resumes shows skills being missed that embeddings would catch. It would add a large dependency and hosting cost.
+- 2026-12-06: Ambiguous words (R, Go, C, Excel, Swift, Express, Spring) match only inside skills sections and case-sensitively. Trade-off: fewer false skills, some missed mentions elsewhere.
+- 2026-12-06: Typo matching is limited to words of 6+ letters with strict thresholds. Fuzzy matches are always low confidence (0.6) and always only suggestions.
+- 2026-12-06: Analysis never overwrites user choices. Evidence level may rise but never falls.
+- 2026-12-06: Profile skills belong to the user, not to a resume. Deleting a resume keeps the profile skills; deleting the account removes everything.
+- 2026-12-06: Manual skill entry must resolve to a skill in the taxonomy (no free-text custom skills yet).

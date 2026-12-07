@@ -18,4 +18,9 @@ API docs: http://localhost:8000/docs
 `GET /health`, `POST /auth/google`, `GET /auth/me`, `PATCH /auth/me`, `DELETE /account`
 `POST /resumes` (file upload), `POST /resumes/text`, `GET /resumes`, `GET /resumes/{id}`, `DELETE /resumes/{id}`
 
+`POST /resumes/{id}/analyze`, `GET /profile/skills` (optional `?status=`), `PATCH /profile/skills/{id}`, `POST /profile/skills`, `GET /skills/search?q=`
+
 Uploads need consent first: call `PATCH /auth/me` with `{"consent": true}`.
+
+## Skill extraction quality
+`python -m app.eval.evaluate` runs the synthetic evaluation (regression guard, not real accuracy). The skill list is `backend/app/data/skills_taxonomy.txt`.

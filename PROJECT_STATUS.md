@@ -1,26 +1,37 @@
 # Project status
 
-**Current phase:** 2 (Resume intake) - backend done. Phase 1 backend also done. Frontend not started.
+**Current phase:** 3 (Skill intelligence) - backend done. Phases 1 and 2 also done. Frontend not started.
 **Last updated:** 6 December 2026
 
 ## Done
 - Phase 1: FastAPI app, settings from environment, User model, Google ID-token login, JWT sessions, profile and consent, account deletion, Alembic 0001, Docker files, CI file.
-- Phase 2: resume upload (PDF, DOCX, TXT) and pasted text; text extraction with pypdf and python-docx; consent required before any resume action; private storage under uploads/<user_id>/ with generated file names; list, get and delete endpoints; account deletion now removes all resumes and files; Alembic 0002.
-- Safety checks: extension allow-list plus content check (magic bytes), 5 MB size limit, 15-page PDF limit, DOCX zip-bomb guard, password-protected and image-only files rejected with clear messages, 10 resumes per user, other users' resumes return 404.
-- 30 automated tests passing. Three deliberate code breaks (consent check, file deletion, zip-bomb guard) each made a test fail, so those tests do detect the faults.
-- End-to-end run on a real SQLite file with migrations 0001 and 0002 (up, down, up) and a real uvicorn server: upload, list, delete, and file removed from disk.
+- Phase 2: resume upload (PDF, DOCX, TXT) and paste, text extraction, consent first, private storage, list/get/delete, Alembic 0002.
+- Phase 3: skill taxonomy (160 skills, aliases, ambiguous-word rules), classical NLP extractor (section detection, alias matching, typo matching, evidence level, confidence), skills and profile_skills tables (Alembic 0003), API: analyze a resume, list/confirm/reject skills, add a skill by hand, skill search.
+- User choices are protected: confirmed stays confirmed, rejected is never resurrected, evidence can rise but never fall, no duplicates on re-analysis.
+- 64 automated tests passing (includes 16 extractor tests, 15 skills API tests, 1 evaluation guard, 3 documented known-limitation tests).
+- Deliberate code breaks (overwriting user choices, ambiguous words counted outside skills sections) made tests fail, so those tests do detect the faults.
+- End-to-end run on a real SQLite file (migrations 0001-0003 up, down, up) with a real PDF resume through a live server: 19 skills found, correct evidence levels, no false hits on "R&D".
+
+## Extraction quality (synthetic set: 60 generated resumes, baseline in docs/eval_baseline.json)
+Precision 1.00, recall 1.00, evidence accuracy 1.00.
+**These numbers are NOT real-world accuracy.** The test resumes were generated from the same skill list the extractor uses. They only guard against regressions. Real accuracy needs real, anonymized, hand-labeled resumes (see HUMAN_TASKS.md).
+
+## Known limits (each has a test that documents it)
+- Typos in short (6-letter) words such as "Pyhton" are not matched (precision over recall).
+- Ambiguous skills (Excel, R, Go, C, Swift, Express, Spring) count only inside a skills section, so "dashboard in Excel" in a project is missed.
+- A skill described but never named (for example REST described as "backend services over HTTP") is missed.
+- Resumes with no headings get "listed" evidence only (conservative).
+- Embedding similarity is NOT built (see DECISIONS.md).
+- Scanned or image-only resumes are rejected (no OCR).
 
 ## UNVERIFIED (not proven to work)
-- Live Google sign-in: only tested with a mocked verifier. Needs a real GOOGLE_CLIENT_ID.
-- docker-compose startup and PostgreSQL: Docker is not available where this was built.
-- GitHub Actions CI: confirm the run is green on GitHub.
-- Real-world PDFs: tested with generated PDFs only. Try your own resume PDF and a few from friends (two-column layouts and tables may extract in odd order).
-- Scanned or image-only resumes are rejected (OCR is not built).
-- Uploaded files are stored on local disk. A hosted server needs persistent storage or object storage (decide in Phase 9).
-- SQLite drops timezone info on timestamps (cosmetic); PostgreSQL keeps it.
+- Live Google sign-in (mocked verifier only), docker-compose, PostgreSQL, GitHub Actions run.
+- Real-world resumes: only generated resumes and one generated PDF were tested.
+- rapidfuzz install on Python 3.13 (tested here on 3.12).
+- Taxonomy quality: written by the AI, not yet reviewed by the owner.
 
 ## How to run
-See README.md. New dependencies: python-multipart, pypdf, python-docx (dev: reportlab). Run `pip install -r requirements-dev.txt` again, then `alembic upgrade head`.
+See README.md. New dependency: rapidfuzz. Run `pip install -r requirements-dev.txt`, `alembic upgrade head`, `pytest -q`. Evaluation: `python -m app.eval.evaluate`.
 
 ## Exact next step
-Phase 3: skill intelligence with classical NLP (taxonomy and aliases, matching pipeline, evidence detection, confidence, user confirm or reject, evaluation set). Before starting, review the taxonomy approach with the owner. Check spaCy and embedding packages install on the owner's Python version.
+Owner reviews the taxonomy (app/data/skills_taxonomy.txt) and sends 10 or more anonymized real resumes for a hand-labeled test set. Then Phase 4: role templates and the deterministic match engine (see scoring-engine rules in the brief, Section 7).
