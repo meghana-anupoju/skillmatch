@@ -1,0 +1,329 @@
+# Basic machine learning question bank.
+# Questions with VERIFY/CHECK have their numeric answer checked by running a small calculation.
+# The CONCEPTUAL questions are NOT machine-checked: the owner must review them carefully.
+
+@q ml-001 | Machine Learning | easy | no
+Q: A classifier makes 100 predictions: 40 true positives, 30 true negatives, 10 false positives and 20 false negatives. What is its accuracy?
+OPTIONS:
+* 70%
+- 80%
+- 40%
+- 67%
+WHY: Accuracy = (TP + TN) / total = (40 + 30) / 100 = 70%.
+VERIFY: python
+CHECK:
+print(f"{(40 + 30) / 100:.0%}")
+@end
+
+@q ml-002 | Machine Learning | medium | no
+Q: Using the same results (TP = 40, TN = 30, FP = 10, FN = 20), what is the precision?
+OPTIONS:
+* 80%
+- 70%
+- 67%
+- 40%
+WHY: Precision = TP / (TP + FP) = 40 / 50 = 80%.
+VERIFY: python
+CHECK:
+print(f"{40 / (40 + 10):.0%}")
+@end
+
+@q ml-003 | Machine Learning | medium | no
+Q: Using the same results (TP = 40, TN = 30, FP = 10, FN = 20), what is the recall, rounded to the nearest whole percent?
+OPTIONS:
+* 67%
+- 80%
+- 70%
+- 75%
+WHY: Recall = TP / (TP + FN) = 40 / 60, which is about 67%.
+VERIFY: python
+CHECK:
+print(f"{40 / (40 + 20):.0%}")
+@end
+
+@q ml-004 | Machine Learning | hard | no
+Q: A model has precision 0.8 and recall 0.4. What is its F1 score, rounded to the nearest whole percent?
+OPTIONS:
+* 53%
+- 60%
+- 40%
+- 80%
+WHY: F1 = 2 x P x R / (P + R) = 2 x 0.8 x 0.4 / 1.2, which is about 0.53.
+VERIFY: python
+CHECK:
+p, r = 0.8, 0.4
+print(f"{2 * p * r / (p + r):.0%}")
+@end
+
+@q ml-005 | Machine Learning | easy | no
+Q: You have 1,000 rows and use a 80/20 train/test split. How many rows are in the test set?
+OPTIONS:
+* 200
+- 800
+- 20
+- 100
+WHY: 20% of 1,000 rows is 200.
+VERIFY: python
+CHECK:
+print(int(1000 * 0.2))
+@end
+
+@q ml-006 | Machine Learning | medium | no
+Q: You run 5-fold cross-validation on 100 samples. How many samples are in each validation fold?
+OPTIONS:
+* 20
+- 5
+- 80
+- 25
+WHY: The data is split into 5 equal parts of 100 / 5 = 20 samples, and each part is used once for validation.
+VERIFY: python
+CHECK:
+print(100 // 5)
+@end
+
+@q ml-007 | Machine Learning | medium | no
+Q: The true values are [3, 5] and the predictions are [2, 7]. What is the mean squared error?
+OPTIONS:
+* 2.5
+- 1.5
+- 3
+- 5
+WHY: Squared errors are 1 and 4, and their average is 2.5.
+VERIFY: python
+CHECK:
+y, p = [3, 5], [2, 7]
+print(sum((a - b) ** 2 for a, b in zip(y, p)) / len(y))
+@end
+
+@q ml-008 | Machine Learning | medium | no
+Q: A dataset has 90 negative and 10 positive examples. A model that always predicts "negative" gets what accuracy?
+OPTIONS:
+* 90%
+- 50%
+- 10%
+- 0%
+WHY: It is right on all 90 negatives and wrong on all 10 positives. This shows why accuracy can mislead on imbalanced data.
+VERIFY: python
+CHECK:
+print(f"{90 / 100:.0%}")
+@end
+
+@q ml-009 | Machine Learning | easy | no
+Q: What is overfitting?
+OPTIONS:
+* The model does very well on training data but poorly on new, unseen data
+- The model does poorly on both training data and new data
+- The model trains too quickly
+- The model uses too little training data to start
+WHY: An overfit model has memorised details and noise of the training data instead of learning general patterns.
+@end
+
+@q ml-010 | Machine Learning | easy | no
+Q: What is underfitting?
+OPTIONS:
+* The model is too simple and does poorly even on the training data
+- The model memorises the training data
+- The model does well on training data but badly on test data
+- The model has too many features
+WHY: An underfit model fails to capture the pattern in the data, so it performs badly everywhere.
+@end
+
+@q ml-011 | Machine Learning | easy | no
+Q: Which kind of learning needs labelled examples (inputs with known correct answers)?
+OPTIONS:
+* Supervised learning
+- Unsupervised learning
+- Clustering
+- Dimensionality reduction
+WHY: Supervised learning learns from examples that already have the right answer attached.
+@end
+
+@q ml-012 | Machine Learning | easy | no
+Q: Grouping customers into similar segments without any predefined labels is an example of:
+OPTIONS:
+* Unsupervised learning (clustering)
+- Supervised classification
+- Regression
+- Reinforcement learning
+WHY: Clustering finds structure in data without labels, so it is unsupervised.
+@end
+
+@q ml-013 | Machine Learning | easy | no
+Q: Predicting the selling price of a house is a:
+OPTIONS:
+* Regression problem
+- Classification problem
+- Clustering problem
+- Association problem
+WHY: The target (price) is a continuous number, which is what regression predicts.
+@end
+
+@q ml-014 | Machine Learning | easy | no
+Q: Deciding whether an email is spam or not spam is a:
+OPTIONS:
+* Classification problem
+- Regression problem
+- Clustering problem
+- Dimensionality reduction problem
+WHY: The target is a category (spam or not spam), which is classification.
+@end
+
+@q ml-015 | Machine Learning | easy | no
+Q: What is the main purpose of a test set?
+OPTIONS:
+* To estimate how well the final model works on unseen data
+- To train the model faster
+- To choose the best hyperparameters
+- To add more training examples
+WHY: The test set must stay unseen until the end so that it gives an honest estimate of real-world performance.
+@end
+
+@q ml-016 | Machine Learning | medium | no
+Q: What is data leakage?
+OPTIONS:
+* Information from outside the training data, such as test data, is used while training, so results look better than they will be in reality
+- Training data is lost because of a software crash
+- The model reveals private data to users
+- The data contains missing values
+WHY: Leakage lets the model "cheat", so measured performance is too optimistic.
+@end
+
+@q ml-017 | Machine Learning | medium | no
+Q: What is regularisation used for?
+OPTIONS:
+* To reduce overfitting by penalising overly complex models
+- To make the data larger
+- To speed up predictions
+- To convert categories into numbers
+WHY: Regularisation adds a penalty for large or complex model parameters, which keeps the model simpler.
+@end
+
+@q ml-018 | Machine Learning | medium | no
+Q: What can happen if the learning rate in gradient descent is set too high?
+OPTIONS:
+* Training can overshoot the minimum and fail to converge
+- Training always finds the best possible model faster
+- The model automatically stops overfitting
+- Nothing, the learning rate does not affect results
+WHY: Very large steps can jump over the minimum, so the loss may bounce around or grow.
+@end
+
+@q ml-019 | Machine Learning | hard | no
+Q: Which of these algorithms is most sensitive to the scale of the input features?
+OPTIONS:
+* k-nearest neighbours
+- Decision tree
+- Random forest
+- Gradient boosted trees
+WHY: k-NN relies on distances, so a feature with large numbers can dominate. Tree-based methods split on thresholds and are not affected by scale.
+@end
+
+@q ml-020 | Machine Learning | hard | no
+Q: In the bias-variance trade-off, which description fits a model with high variance?
+OPTIONS:
+* It is very flexible and changes a lot with small changes in the training data, so it tends to overfit
+- It is very simple and consistently misses the pattern
+- It always has high accuracy
+- It does not use the training data
+WHY: High variance means the model is too sensitive to the particular training sample.
+@end
+
+@q ml-021 | Machine Learning | easy | no
+Q: What does one-hot encoding do?
+OPTIONS:
+* Turns a categorical feature into separate 0/1 columns, one per category
+- Scales numbers to between 0 and 1
+- Removes duplicate rows
+- Fills in missing values with the mean
+WHY: Each category gets its own column that is 1 when the row has that category and 0 otherwise.
+@end
+
+@q ml-022 | Machine Learning | easy | no
+Q: In a confusion matrix, what is a false positive?
+OPTIONS:
+* The model predicted positive, but the true label was negative
+- The model predicted negative, but the true label was positive
+- The model predicted positive and was correct
+- The model could not make a prediction
+WHY: "False" means the prediction was wrong, and "positive" is what the model predicted.
+@end
+
+@q ml-023 | Machine Learning | medium | no
+Q: When can accuracy be a misleading metric?
+OPTIONS:
+* When the classes are heavily imbalanced
+- When the dataset is large
+- When the model uses a decision tree
+- When the data has no missing values
+WHY: With imbalanced classes, predicting the majority class every time can give high accuracy while being useless.
+@end
+
+@q ml-024 | Machine Learning | easy | no
+Q: What does gradient descent do?
+OPTIONS:
+* It repeatedly adjusts model parameters in the direction that reduces the loss
+- It randomly picks the best model
+- It removes outliers from the data
+- It splits the data into folds
+WHY: It follows the slope of the loss function downhill, step by step.
+@end
+
+@q ml-025 | Machine Learning | medium | no
+Q: What is a validation set mainly used for?
+OPTIONS:
+* Tuning hyperparameters and comparing models during development
+- Giving the final, unbiased performance estimate
+- Adding extra rows to the training data
+- Storing the trained model
+WHY: The validation set guides choices during development, which keeps the test set untouched for a final check.
+@end
+
+@q ml-026 | Machine Learning | medium | no
+Q: How does a random forest make a prediction?
+OPTIONS:
+* It combines the predictions of many decision trees trained on random samples of the data
+- It uses one very deep decision tree
+- It draws a straight line through the data
+- It finds the nearest single neighbour
+WHY: Averaging (or voting across) many different trees reduces variance compared with a single tree.
+@end
+
+@q ml-027 | Machine Learning | easy | no
+Q: In neural network training, what is an epoch?
+OPTIONS:
+* One full pass through the entire training dataset
+- One update of a single weight
+- One layer of the network
+- The time taken to make one prediction
+WHY: After one epoch the model has seen every training example once.
+@end
+
+@q ml-028 | Machine Learning | medium | no
+Q: What does dropout do in a neural network?
+OPTIONS:
+* It randomly ignores some neurons during training to reduce overfitting
+- It permanently deletes layers after training
+- It removes rows with missing values
+- It increases the learning rate
+WHY: Randomly switching off neurons stops the network from relying too much on any single one.
+@end
+
+@q ml-029 | Machine Learning | medium | no
+Q: What is the main advantage of k-fold cross-validation over a single train/validation split?
+OPTIONS:
+* It gives a more reliable performance estimate by using several different splits
+- It always makes the model more accurate
+- It needs less data
+- It removes the need for a test set
+WHY: Averaging over several splits reduces the chance that one lucky or unlucky split misleads you.
+@end
+
+@q ml-030 | Machine Learning | medium | no
+Q: A model screens for a serious disease, and missing a sick patient is very costly. Which metric matters most?
+OPTIONS:
+* Recall
+- Precision
+- Accuracy on healthy patients only
+- Training time
+WHY: Recall measures how many of the truly sick patients the model finds, so it penalises false negatives.
+@end

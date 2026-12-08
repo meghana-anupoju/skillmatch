@@ -1,44 +1,50 @@
 # Project status
 
-**Current phase:** 5 (Gap analysis and roadmap) - backend done. Phases 1-4 also done. Frontend not started.
-**Last updated:** 7 December 2026
+**Current phase:** 6 (Verification) - backend done. Phases 1-5 also done. Frontend not started.
+**Last updated:** 8 December 2026
 
 ## Done
 - Phase 1: FastAPI app, settings from environment, Google ID-token login, JWT sessions, profile and consent, account deletion, Alembic 0001, Docker files, CI file.
-- Phase 2: resume upload (PDF, DOCX, TXT) and paste, text extraction, consent first, private storage, list/get/delete, Alembic 0002.
+- Phase 2: resume upload (PDF, DOCX, TXT) and paste, text extraction, consent first, private storage, Alembic 0002.
 - Phase 3: skill taxonomy (160 skills), classical NLP extractor, profile skills API, evaluation script, Alembic 0003.
-- Phase 4: 6 role templates, deterministic match score, job-description matching, template explanations, match history (immutable snapshots), Alembic 0004.
-- Phase 5: study roadmap for a match, Alembic 0005.
-  - Plan covers the top 3 gaps by priority. Missing skills get a learning step then a mini-project; skills the user already lists get a project only; skills already project-backed are reported as `verify_only` (need verification, Phase 6).
-  - Weeks = cumulative hours divided by the user's hours per week (1-40, default 6), rounded up.
-  - Per skill: estimated gain if the skill becomes project-backed and if it becomes verified (computed with the real scoring engine).
-  - Finishing a step does NOT change the score (a test proves it). The score rises only when the skill is backed by a project in the resume (add, re-analyze, confirm) or verified.
-  - One roadmap per match; asking again returns the same plan. Steps are copies, so editing the library never changes a saved plan.
-  - Skills without library entries are listed as `uncovered`; if all top gaps are uncovered the API says so (422) instead of inventing steps.
-  - Library: 57 skills x (1 learning resource + 1 mini-project) = 114 entries, covering every skill used by the 6 role templates. Mini-projects each have a checkable "Done when:" line.
-  - Step progress (todo, in_progress, done) and a progress percentage.
-- 116 automated tests passing. Seven deliberate code breaks in this phase (weeks rounding, learning step for listed skills, ownership check, duplicate plans, link-checker fallback, project-backed handling, progress saving) each made a test fail.
-- Live run on a real SQLite database with migrations 0001-0005 (up, down, up): sample profile scored 20 for Data Analyst, plan of 42 hours over 6 weeks at 8 hours a week, and the score stayed 20 after finishing a step.
-
-## Extraction quality
-Synthetic set only (60 generated resumes): precision 1.00, recall 1.00. NOT real-world accuracy.
+- Phase 4: 6 role templates, deterministic match score, job-description matching, explanations, match history, Alembic 0004.
+- Phase 5: study roadmap per match, 114-entry resource library (links checked by the owner: 56 of 56 open), step progress, Alembic 0005.
+- Phase 6: skill verification, Alembic 0006.
+  - 120 questions: 30 each for Python, SQL, JavaScript and Machine Learning, in plain-text files (data/questions_*.txt).
+  - **98 answer keys are machine-checked**: the tests run every Python snippet, every SQL query (on a throwaway SQLite database) and every JavaScript snippet (with Node.js) and compare the real output with the marked answer. This includes 8 numeric ML questions. No wrong key exists today, and a test proves a wrong key would be caught.
+  - **22 conceptual Machine Learning questions cannot be machine-checked.** They need careful human review.
+  - Attempt: 5 random questions from the pool, options shuffled per attempt, 10 minutes (+20 seconds grace), pass mark 4 of 5.
+  - The answer key stays on the server. Before submission the student receives only the question text, code and options.
+  - Starting again while an attempt is open returns the same attempt, so questions cannot be re-rolled.
+  - After a fail or an expired attempt: 24-hour cooldown per skill (HTTP 429 with Retry-After).
+  - Passing sets the skill to confirmed + verified (credit 1.0 in the score), even if it was rejected before. Re-analysing a resume never downgrades it. A verified skill cannot be retaken.
+  - After submission, explanations and correct answers are shown only for questions answered wrong or skipped.
+  - **Only reviewed questions are served.** All 120 start as unreviewed, so in production the feature answers "not available yet" until the owner reviews questions. Development only: VERIFICATION_ALLOW_UNREVIEWED=true.
+  - Review tool: `python -m app.eval.review_questions summary | export | mark`.
+  - Code is never executed on the server: Python/SQL/JavaScript snippets run only in tests and the checker, from files we wrote.
+- 162 automated tests passing. Eleven deliberate code breaks in this phase (pass mark, answer key position, key leaking to students, cooldown, late submissions, serving unreviewed questions, ownership, re-rolling, badge not awarded, double submission, a wrong answer key in the Python bank) each made a test fail.
+- Live run on a real SQLite database with migrations 0001-0006 (up, down, up): production mode refused to start a check with unreviewed questions; development mode ran a full attempt, awarded the badge, showed the skill as verified in the profile, and refused a retake.
 
 ## Known limits
-- **Every learning resource is UNREVIEWED.** Links were written from memory and have NOT been checked, and course quality is not judged. Run `python -m app.eval.check_links` on your own computer (needs internet) and review each entry. The API shows `reviewed: false` until you add a 7th column `yes` to a line in data/resources.txt.
-- One learning resource and one project per skill (the first of each kind is used). No alternatives yet.
-- Only the 57 role skills have resources; other skills show as `uncovered`.
-- Hour estimates are rough guesses.
-- Role templates, taxonomy and job-description parsing limits from earlier phases still apply.
-- Until Phase 6 (verification) exists, no skill can reach "verified", so the "verified" gains are shown but cannot be reached yet.
-- No free-tier limit on matches or roadmaps yet (planned for Phase 9).
+- **Honest framing is required in the app:** this is a practice-based check, not an official certification.
+- Cheating cannot be fully prevented: no proctoring, so a student can look things up, use another tool, or share screenshots. Pool of 30 and a random draw of 5 only limit it. Revealing the correct answer for wrong questions leaks the bank slowly.
+- Machine-checking proves the answer key, NOT that a question is fair, clear or at the right level. Wording, difficulty and distractors still need a human.
+- The 22 conceptual ML questions are unchecked.
+- Small pool (30 per skill): repeated attempts will see repeats.
+- Only four skills can be verified. No short-answer or coding tasks.
+- Verified status never expires.
+- Role template, taxonomy, extraction and resource-library limits from earlier phases still apply. Extraction accuracy numbers are from synthetic data only.
+- No free-tier limits on matches, roadmaps or attempts yet (planned for Phase 9).
 
 ## UNVERIFIED (not proven to work)
 - Live Google sign-in (mocked verifier only), docker-compose, PostgreSQL, GitHub Actions run.
-- Real resumes, real job posts, and the web links in the resource library.
-- Taxonomy, role templates and resource library: not yet reviewed by the owner.
+- Real resumes and real job posts.
+- Taxonomy, role templates, resources and ALL 120 questions: not yet reviewed by the owner.
+- JavaScript answers are machine-checked only where Node.js is installed.
 
 ## How to run
-See README.md. No new dependencies. `alembic upgrade head`, then `pytest -q` (expect 116 passed). Link check: `python -m app.eval.check_links`.
+See README.md. No new dependencies. `alembic upgrade head`, then `pytest -q` (expect 162 passed; the JavaScript check needs Node.js).
+To try verification locally before reviewing questions: set VERIFICATION_ALLOW_UNREVIEWED=true (development only).
 
 ## Exact next step
-Owner runs the link checker and reviews the resource library. Then Phase 6: verification (question banks for Python, SQL, JavaScript, basic ML; attempts with random draw and time limits; code grading; badges that feed the score). Every question must be reviewed by the owner before it is marked reviewed.
+Owner reviews the questions (start with the 22 conceptual ML ones: `python -m app.eval.review_questions export --skill "Machine Learning" > ml_review.md`), then marks them reviewed. After that, Phase 7: the PWA frontend (React + TypeScript) against this API.

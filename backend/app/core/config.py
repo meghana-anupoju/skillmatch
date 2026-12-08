@@ -25,6 +25,13 @@ class Settings(BaseSettings):
     min_resume_chars: int = 50
     max_pdf_pages: int = 15
     max_resumes_per_user: int = 10
+    # Skill verification
+    verification_allow_unreviewed: bool = False  # production must keep this False
+    verification_questions: int = 5
+    verification_pass_correct: int = 4
+    verification_minutes: int = 10
+    verification_cooldown_hours: int = 24
+    verification_grace_seconds: int = 20
 
 
 @lru_cache

@@ -24,6 +24,8 @@ API docs: http://localhost:8000/docs
 
 `POST /matches/{id}/roadmap` (body `{"hours_per_week": 6}`), `GET /roadmaps`, `GET /roadmaps/{id}`, `PATCH /roadmap-steps/{id}`, `GET /resources?skill=`
 
+`GET /verification/skills`, `POST /verification/start`, `POST /verification/{id}/submit`, `GET /verification/badges`
+
 Uploads need consent first: call `PATCH /auth/me` with `{"consent": true}`.
 
 ## Skill extraction quality
@@ -31,3 +33,6 @@ Uploads need consent first: call `PATCH /auth/me` with `{"consent": true}`.
 
 ## Learning resources
 The library is `backend/app/data/resources.txt`. All entries are unreviewed. Check the links with `python -m app.eval.check_links`.
+
+## Verification questions
+Questions live in `backend/app/data/questions_*.txt` and are served only when marked reviewed. Tools: `python -m app.eval.verify_questions` (checks answer keys by running the code) and `python -m app.eval.review_questions summary|export|mark`. For local testing only: set `VERIFICATION_ALLOW_UNREVIEWED=true`.

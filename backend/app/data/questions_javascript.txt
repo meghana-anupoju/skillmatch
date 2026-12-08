@@ -1,0 +1,424 @@
+# JavaScript question bank. Code answers are machine-checked by running them with Node.js.
+
+@q js-001 | JavaScript | easy | no
+Q: What does this code print?
+CODE:
+console.log(typeof null);
+OPTIONS:
+* object
+- null
+- undefined
+- number
+WHY: typeof null returns "object". This is a long-standing quirk of the language.
+VERIFY: js
+@end
+
+@q js-002 | JavaScript | easy | no
+Q: What does this code print?
+CODE:
+console.log("5" + 3);
+OPTIONS:
+* 53
+- 8
+- NaN
+- 5 3
+WHY: With a string on one side, + joins text, so the number 3 becomes "3".
+VERIFY: js
+@end
+
+@q js-003 | JavaScript | easy | no
+Q: What does this code print?
+CODE:
+console.log("5" - 2);
+OPTIONS:
+* 3
+- 52
+- NaN
+- 7
+WHY: The - operator only works on numbers, so "5" is converted to 5.
+VERIFY: js
+@end
+
+@q js-004 | JavaScript | medium | no
+Q: What does this code print?
+CODE:
+console.log(0.1 + 0.2 === 0.3);
+OPTIONS:
+* false
+- true
+- undefined
+- NaN
+WHY: Decimal fractions like 0.1 cannot be stored exactly in binary floating point, so the sum is 0.30000000000000004.
+VERIFY: js
+@end
+
+@q js-005 | JavaScript | easy | no
+Q: What does this code print?
+CODE:
+console.log(JSON.stringify([1, 2, 3].map(x => x * 2)));
+OPTIONS:
+* [2,4,6]
+- [1,2,3]
+- [2,3,4]
+- [1,4,9]
+WHY: map applies the function to every item and returns a new array.
+VERIFY: js
+@end
+
+@q js-006 | JavaScript | medium | no
+Q: What does this code print?
+CODE:
+console.log(typeof x);
+var x = 5;
+OPTIONS:
+* undefined
+- number
+- ReferenceError
+- null
+WHY: var declarations are hoisted to the top, but the value 5 is assigned later, so x is undefined at that point.
+VERIFY: js
+@end
+
+@q js-007 | JavaScript | medium | no
+Q: What does this code print?
+CODE:
+try {
+  console.log(y);
+  let y = 1;
+} catch (e) {
+  console.log(e.name);
+}
+OPTIONS:
+* ReferenceError
+- undefined
+- TypeError
+- 1
+WHY: let variables cannot be used before their declaration line (the temporal dead zone).
+VERIFY: js
+@end
+
+@q js-008 | JavaScript | easy | no
+Q: What does this code print?
+CODE:
+console.log(1 == "1", 1 === "1");
+OPTIONS:
+* true false
+- true true
+- false false
+- false true
+WHY: == converts types before comparing, while === also requires the same type.
+VERIFY: js
+@end
+
+@q js-009 | JavaScript | easy | no
+Q: What does this code print?
+CODE:
+console.log(NaN === NaN);
+OPTIONS:
+* false
+- true
+- undefined
+- NaN
+WHY: NaN is the only value that is not equal to itself.
+VERIFY: js
+@end
+
+@q js-010 | JavaScript | medium | no
+Q: What does this code print?
+CODE:
+function make() {
+  let c = 0;
+  return () => ++c;
+}
+const f = make();
+f();
+console.log(f());
+OPTIONS:
+* 2
+- 1
+- 0
+- undefined
+WHY: The returned function keeps its own c (a closure), and it increases on every call.
+VERIFY: js
+@end
+
+@q js-011 | JavaScript | hard | no
+Q: What does this code print?
+CODE:
+const fns = [];
+for (var i = 0; i < 3; i++) {
+  fns.push(() => i);
+}
+console.log(fns.map(f => f()).join(","));
+OPTIONS:
+* 3,3,3
+- 0,1,2
+- 1,2,3
+- 2,2,2
+WHY: var is shared by the whole function. By the time the functions run, the loop has finished with i equal to 3.
+VERIFY: js
+@end
+
+@q js-012 | JavaScript | medium | no
+Q: What does this code print?
+CODE:
+const fns = [];
+for (let i = 0; i < 3; i++) {
+  fns.push(() => i);
+}
+console.log(fns.map(f => f()).join(","));
+OPTIONS:
+* 0,1,2
+- 3,3,3
+- 1,2,3
+- 0,0,0
+WHY: let creates a new i for each loop round, so each function remembers its own value.
+VERIFY: js
+@end
+
+@q js-013 | JavaScript | easy | no
+Q: What does this code print?
+CODE:
+console.log(JSON.stringify([1, 2, 3, 4].filter(n => n % 2 === 0)));
+OPTIONS:
+* [2,4]
+- [1,3]
+- [1,2,3,4]
+- [4]
+WHY: filter keeps the items for which the function returns true: the even numbers.
+VERIFY: js
+@end
+
+@q js-014 | JavaScript | easy | no
+Q: What does this code print?
+CODE:
+console.log([1, 2, 3, 4].reduce((a, b) => a + b, 0));
+OPTIONS:
+* 10
+- 4
+- 24
+- 0
+WHY: reduce adds the items one by one, starting from 0.
+VERIFY: js
+@end
+
+@q js-015 | JavaScript | medium | no
+Q: What does this code print?
+CODE:
+console.log(JSON.stringify({ ...{ a: 1, b: 2 }, ...{ b: 3 } }));
+OPTIONS:
+* {"a":1,"b":3}
+- {"a":1,"b":2}
+- {"a":1,"b":[2,3]}
+- {"b":3}
+WHY: When objects are spread, later values overwrite earlier ones for the same key.
+VERIFY: js
+@end
+
+@q js-016 | JavaScript | easy | no
+Q: What does this code print?
+CODE:
+const [a, , c] = [1, 2, 3];
+console.log(a, c);
+OPTIONS:
+* 1 3
+- 1 2
+- 2 3
+- 1 undefined
+WHY: The empty slot in the pattern skips the second item.
+VERIFY: js
+@end
+
+@q js-017 | JavaScript | easy | no
+Q: What does this code print?
+CODE:
+console.log(`${1 + 2}px`);
+OPTIONS:
+* 3px
+- 1 + 2px
+- 12px
+- NaN
+WHY: Inside a template literal, ${...} is evaluated first and then inserted as text.
+VERIFY: js
+@end
+
+@q js-018 | JavaScript | easy | no
+Q: What does this code print?
+CODE:
+console.log(parseInt("42px"));
+OPTIONS:
+* 42
+- NaN
+- 42px
+- 0
+WHY: parseInt reads digits from the start and stops at the first character that is not a digit.
+VERIFY: js
+@end
+
+@q js-019 | JavaScript | easy | no
+Q: What does this code print?
+CODE:
+console.log(Number("42px"));
+OPTIONS:
+* NaN
+- 42
+- 0
+- undefined
+WHY: Number() needs the whole string to be a valid number, otherwise it gives NaN.
+VERIFY: js
+@end
+
+@q js-020 | JavaScript | medium | no
+Q: What does this code print?
+CODE:
+const arr = [1, 2, 3];
+arr.length = 1;
+console.log(JSON.stringify(arr));
+OPTIONS:
+* [1]
+- [1,2,3]
+- [3]
+- []
+WHY: Setting length to a smaller number cuts off the items beyond it.
+VERIFY: js
+@end
+
+@q js-021 | JavaScript | easy | no
+Q: What does this code print?
+CODE:
+console.log(typeof (() => 1));
+OPTIONS:
+* function
+- object
+- number
+- arrow
+WHY: Functions have the type "function".
+VERIFY: js
+@end
+
+@q js-022 | JavaScript | hard | no
+Q: What does this code print?
+CODE:
+const out = [];
+out.push("A");
+Promise.resolve().then(() => {
+  out.push("B");
+  console.log(out.join(""));
+});
+out.push("C");
+OPTIONS:
+* ACB
+- ABC
+- CAB
+- A
+WHY: Code after .then() in the main script runs first. The promise callback runs afterwards, once the current code finishes.
+VERIFY: js
+@end
+
+@q js-023 | JavaScript | hard | no
+Q: What does this code print?
+CODE:
+console.log(JSON.stringify([10, 9, 1].sort()));
+OPTIONS:
+* [1,10,9]
+- [1,9,10]
+- [10,9,1]
+- [9,10,1]
+WHY: By default sort() compares items as text, so "10" comes before "9".
+VERIFY: js
+@end
+
+@q js-024 | JavaScript | easy | no
+Q: What does this code print?
+CODE:
+console.log(Object.keys({ a: 1, b: 2 }).length);
+OPTIONS:
+* 2
+- 1
+- 3
+- undefined
+WHY: Object.keys returns an array of the object's own keys, here "a" and "b".
+VERIFY: js
+@end
+
+@q js-025 | JavaScript | medium | no
+Q: What does this code print?
+CODE:
+const o = {};
+console.log(o?.a?.b);
+OPTIONS:
+* undefined
+- TypeError
+- null
+- {}
+WHY: Optional chaining (?.) stops and returns undefined when a value is missing, instead of throwing an error.
+VERIFY: js
+@end
+
+@q js-026 | JavaScript | medium | no
+Q: What does this code print?
+CODE:
+console.log(0 ?? 5, 0 || 5);
+OPTIONS:
+* 0 5
+- 5 5
+- 0 0
+- 5 0
+WHY: ?? only replaces null or undefined, while || replaces any falsy value, including 0.
+VERIFY: js
+@end
+
+@q js-027 | JavaScript | easy | no
+Q: What does this code print?
+CODE:
+console.log("hello".slice(1, 3));
+OPTIONS:
+* el
+- hel
+- ell
+- he
+WHY: slice(1, 3) takes characters at positions 1 and 2.
+VERIFY: js
+@end
+
+@q js-028 | JavaScript | hard | no
+Q: What does this code print?
+CODE:
+console.log([NaN].includes(NaN), [NaN].indexOf(NaN));
+OPTIONS:
+* true -1
+- false -1
+- true 0
+- false 0
+WHY: includes() can find NaN, but indexOf() uses strict equality, where NaN never equals itself, so it returns -1.
+VERIFY: js
+@end
+
+@q js-029 | JavaScript | medium | no
+Q: What does this code print?
+CODE:
+const a = { n: 1 };
+const b = a;
+b.n = 2;
+console.log(a.n);
+OPTIONS:
+* 2
+- 1
+- undefined
+- 3
+WHY: Objects are passed by reference, so a and b are the same object.
+VERIFY: js
+@end
+
+@q js-030 | JavaScript | medium | no
+Q: What does this code print?
+CODE:
+console.log(typeof undeclaredVar);
+OPTIONS:
+* undefined
+- ReferenceError
+- null
+- object
+WHY: typeof is safe for names that were never declared and returns "undefined" instead of throwing.
+VERIFY: js
+@end

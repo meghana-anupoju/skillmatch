@@ -27,3 +27,11 @@
 - 2026-12-07: A roadmap covers the top 3 gaps (configurable in engine/roadmap.py) so the plan stays achievable in a few weeks.
 - 2026-12-07: Completing a step never changes the match score. Evidence comes from the resume (project-backed) or verification, not from self-reported progress.
 - 2026-12-07: When the library has nothing for a gap the plan says so (uncovered) rather than inventing a generic step.
+- 2026-12-08: Questions are plain text files with a reviewed flag, not database rows, so every wording change is visible in Git. Attempts store a copy of the questions, answer key and explanations.
+- 2026-12-08: Answer keys for code questions are verified by actually running the code in tests. Conceptual questions are counted separately so they are not forgotten.
+- 2026-12-08: Production serves only reviewed questions. A development-only setting allows unreviewed ones.
+- 2026-12-08: Pass mark 4 of 5, 10 minutes, 24-hour cooldown per skill after a fail or timeout. All configurable in settings.
+- 2026-12-08: Explanations are shown after the attempt only for wrong or skipped questions (learning value versus slowly leaking the bank).
+- 2026-12-08: A running attempt is returned again instead of creating a new one, so questions cannot be re-rolled.
+- 2026-12-08: Passing overrides an earlier rejection of the skill (the student proved it). Verified evidence is never downgraded by re-analysis.
+- 2026-12-08: The server never executes code from question files; execution happens only in tests and the review tools.

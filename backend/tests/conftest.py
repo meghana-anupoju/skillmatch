@@ -8,6 +8,7 @@ import tempfile  # noqa: E402
 
 UPLOAD_ROOT = tempfile.mkdtemp(prefix="skillmatch-test-uploads-")
 os.environ["UPLOAD_DIR"] = UPLOAD_ROOT
+os.environ["VERIFICATION_ALLOW_UNREVIEWED"] = "true"
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402

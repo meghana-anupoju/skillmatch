@@ -13,3 +13,7 @@
 - [ ] Run `python -m app.eval.check_links` on your computer (needs internet) and fix or replace every FAIL line in backend/app/data/resources.txt
 - [ ] Review each learning resource and mini-project (is it good for a fresher? is the hour estimate fair?). When happy, add `|yes` at the end of that line
 - [ ] Add resources for any role skills you care about that are missing, and alternatives for popular skills (for example a Hindi or Telugu learning resource)
+- [ ] Review the verification questions. First the 22 conceptual Machine Learning ones: `python -m app.eval.review_questions export --skill "Machine Learning" > ml_review.md`, read them, fix wording in backend/app/data/questions_ml.txt, then `python -m app.eval.review_questions mark --ids ml-009,ml-010,...`
+- [ ] Skim the Python, SQL and JavaScript questions for wording, difficulty and fairness (answers are already machine-checked), then mark them reviewed with `mark --skill Python` and so on
+- [ ] Try one attempt yourself in each skill (set VERIFICATION_ALLOW_UNREVIEWED=true locally) and tell me if any question feels unfair or unclear
+- [ ] Decide whether 4 of 5, 10 minutes and a 24-hour cooldown feel right for students

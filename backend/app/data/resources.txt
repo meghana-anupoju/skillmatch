@@ -18,7 +18,7 @@ Pandas|learn|5|10 minutes to pandas|https://pandas.pydata.org/docs/user_guide/10
 Pandas|project|6|Clean and summarise a messy CSV||Clean a messy CSV (missing values, duplicates, mixed formats) and produce a grouped summary table. Done when: a script reproduces the clean file from the raw one and a short note lists every fix.
 Power BI|learn|8|Power BI documentation|https://learn.microsoft.com/en-us/power-bi/|Get-started guides for Power BI Desktop: loading data, modelling and report building.
 Power BI|project|8|Sales report in Power BI||Build a two-page report with filters from a sample sales dataset. Done when: a slicer changes every visual and you can explain each visual in one sentence.
-Tableau|learn|8|Tableau Get Started tutorial|https://help.tableau.com/current/guides/get-started-tutorial/en-us/get-started-tutorial-home.htm|Official step-by-step beginner guide on connecting data, charts and dashboards.
+Tableau|learn|8|Tableau free training|https://help.tableau.com/current/guides/get-started-tutorial/en-us/get-started-tutorial-home.htm|Free beginner videos on connecting data, charts and dashboards.
 Tableau|project|6|Public dashboard||Build one dashboard from a public dataset with a filter and a tooltip. Done when: the dashboard is published or exported and the questions it answers are listed beside it.
 NumPy|learn|5|NumPy absolute beginners guide|https://numpy.org/doc/stable/user/absolute_beginners.html|Arrays, indexing, maths on arrays and broadcasting.
 NumPy|project|4|Linear regression from scratch||Fit a line to sample data using only NumPy (no scikit-learn). Done when: your coefficients match scikit-learn's on the same data.

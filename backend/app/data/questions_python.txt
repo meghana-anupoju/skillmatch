@@ -1,0 +1,423 @@
+# Python question bank. Format is documented in services/question_bank.py.
+# Header: @q id | Skill | level | reviewed (yes/no).  A * marks the correct option.
+# Code-output questions are machine-checked by running the code (tests/test_question_bank.py).
+
+@q py-001 | Python | easy | no
+Q: What does this code print?
+CODE:
+print(len([1, 2, 3]))
+OPTIONS:
+* 3
+- 2
+- 4
+- 0
+WHY: len() returns how many items the list holds.
+VERIFY: python
+@end
+
+@q py-002 | Python | easy | no
+Q: What does this code print?
+CODE:
+print("abcdef"[1:4])
+OPTIONS:
+* bcd
+- abc
+- bcde
+- cde
+WHY: A slice includes the start index and stops before the end index.
+VERIFY: python
+@end
+
+@q py-003 | Python | easy | no
+Q: What does this code print?
+CODE:
+print([10, 20, 30][-1])
+OPTIONS:
+* 30
+- 10
+- 20
+- IndexError
+WHY: Index -1 means the last item.
+VERIFY: python
+@end
+
+@q py-004 | Python | easy | no
+Q: What does this code print?
+CODE:
+print(10 // 3)
+OPTIONS:
+* 3
+- 3.33
+- 4
+- 1
+WHY: // is floor division, so it drops the fractional part.
+VERIFY: python
+@end
+
+@q py-005 | Python | easy | no
+Q: What does this code print?
+CODE:
+print(17 % 5)
+OPTIONS:
+* 2
+- 3
+- 12
+- 3.4
+WHY: % gives the remainder: 17 = 3 x 5 + 2.
+VERIFY: python
+@end
+
+@q py-006 | Python | easy | no
+Q: What does this code print?
+CODE:
+print(2 ** 3)
+OPTIONS:
+* 8
+- 6
+- 5
+- 9
+WHY: ** is exponentiation, so 2 ** 3 is 2 x 2 x 2.
+VERIFY: python
+@end
+
+@q py-007 | Python | medium | no
+Q: What does this code print?
+CODE:
+a = [1, 2]
+b = a
+b.append(3)
+print(a)
+OPTIONS:
+* [1, 2, 3]
+- [1, 2]
+- [3]
+- [1, 2, [3]]
+WHY: b and a refer to the same list, so changing it through b changes a too.
+VERIFY: python
+@end
+
+@q py-008 | Python | medium | no
+Q: Which exception name does this code print?
+CODE:
+try:
+    t = (1, 2)
+    t[0] = 9
+except Exception as e:
+    print(type(e).__name__)
+OPTIONS:
+* TypeError
+- ValueError
+- AttributeError
+- IndexError
+WHY: Tuples are immutable, so assigning to an item raises TypeError.
+VERIFY: python
+@end
+
+@q py-009 | Python | easy | no
+Q: What does this code print?
+CODE:
+d = {"a": 1}
+print(d.get("b", 0))
+OPTIONS:
+* 0
+- None
+- KeyError
+- 1
+WHY: dict.get returns the default (here 0) when the key is missing, instead of raising an error.
+VERIFY: python
+@end
+
+@q py-010 | Python | easy | no
+Q: What does this code print?
+CODE:
+print(len(set([1, 2, 2, 3, 3, 3])))
+OPTIONS:
+* 3
+- 6
+- 1
+- 2
+WHY: A set keeps only unique values: 1, 2 and 3.
+VERIFY: python
+@end
+
+@q py-011 | Python | easy | no
+Q: What does this code print?
+CODE:
+print([x * x for x in range(4)])
+OPTIONS:
+* [0, 1, 4, 9]
+- [1, 4, 9, 16]
+- [0, 1, 2, 3]
+- [0, 2, 4, 6]
+WHY: range(4) gives 0, 1, 2, 3 and each value is squared.
+VERIFY: python
+@end
+
+@q py-012 | Python | easy | no
+Q: What does this code print?
+CODE:
+print("a,b,c".split(","))
+OPTIONS:
+* ['a', 'b', 'c']
+- ['a,b,c']
+- ('a', 'b', 'c')
+- a b c
+WHY: split returns a list of the pieces between the separators.
+VERIFY: python
+@end
+
+@q py-013 | Python | medium | no
+Q: What does this code print?
+CODE:
+def add(x, items=[]):
+    items.append(x)
+    return items
+
+add(1)
+print(add(2))
+OPTIONS:
+* [1, 2]
+- [2]
+- []
+- [1]
+WHY: The default list is created once and shared by every call, so it keeps the 1.
+VERIFY: python
+@end
+
+@q py-014 | Python | medium | no
+Q: What does this code print?
+CODE:
+x = 5
+def change():
+    x = 10
+change()
+print(x)
+OPTIONS:
+* 5
+- 10
+- None
+- UnboundLocalError
+WHY: Assigning inside the function creates a new local x and leaves the global x unchanged.
+VERIFY: python
+@end
+
+@q py-015 | Python | easy | no
+Q: What does this code print?
+CODE:
+print(list(enumerate("ab")))
+OPTIONS:
+* [(0, 'a'), (1, 'b')]
+- [(1, 'a'), (2, 'b')]
+- [0, 1]
+- ['a', 'b']
+WHY: enumerate pairs each item with its index, starting at 0.
+VERIFY: python
+@end
+
+@q py-016 | Python | easy | no
+Q: What does this code print?
+CODE:
+print(list(zip([1, 2], [3, 4])))
+OPTIONS:
+* [(1, 3), (2, 4)]
+- [(1, 2), (3, 4)]
+- [1, 2, 3, 4]
+- [[1, 3], [2, 4]]
+WHY: zip pairs the first items together, then the second items.
+VERIFY: python
+@end
+
+@q py-017 | Python | easy | no
+Q: What does this code print?
+CODE:
+print(sorted(["bb", "a", "ccc"], key=len))
+OPTIONS:
+* ['a', 'bb', 'ccc']
+- ['bb', 'a', 'ccc']
+- ['ccc', 'bb', 'a']
+- ['a', 'ccc', 'bb']
+WHY: key=len sorts by length, shortest first.
+VERIFY: python
+@end
+
+@q py-018 | Python | easy | no
+Q: What does this code print?
+CODE:
+print(sorted([3, 1, 2], reverse=True))
+OPTIONS:
+* [3, 2, 1]
+- [1, 2, 3]
+- [3, 1, 2]
+- None
+WHY: sorted returns a new list, and reverse=True puts the largest first.
+VERIFY: python
+@end
+
+@q py-019 | Python | easy | no
+Q: What does this code print?
+CODE:
+name = "Ann"
+print(f"Hi {name}!")
+OPTIONS:
+* Hi Ann!
+- Hi {name}!
+- Hi name!
+- Hi, Ann
+WHY: An f-string replaces {name} with the variable's value.
+VERIFY: python
+@end
+
+@q py-020 | Python | easy | no
+Q: What does this code print?
+CODE:
+print(bool([]))
+OPTIONS:
+* False
+- True
+- None
+- []
+WHY: Empty collections count as False when converted to a boolean.
+VERIFY: python
+@end
+
+@q py-021 | Python | medium | no
+Q: What does this code print?
+CODE:
+a = [1]
+b = [1]
+print(a == b, a is b)
+OPTIONS:
+* True False
+- True True
+- False False
+- False True
+WHY: == compares values (equal), while is checks whether both names point to the same object (they do not).
+VERIFY: python
+@end
+
+@q py-022 | Python | easy | no
+Q: What does this code print?
+CODE:
+print("ab" * 3)
+OPTIONS:
+* ababab
+- ab3
+- ab ab ab
+- TypeError
+WHY: Multiplying a string repeats it.
+VERIFY: python
+@end
+
+@q py-023 | Python | easy | no
+Q: What does this code print?
+CODE:
+d = {"a": 1, "b": 2}
+print(sum(d.values()))
+OPTIONS:
+* 3
+- 2
+- 1
+- ab
+WHY: d.values() holds 1 and 2, and sum adds them.
+VERIFY: python
+@end
+
+@q py-024 | Python | medium | no
+Q: What does this code print?
+CODE:
+def f():
+    try:
+        return "try"
+    finally:
+        print("finally", end=" ")
+
+print(f())
+OPTIONS:
+* finally try
+- try finally
+- try
+- finally
+WHY: The finally block runs before the function actually returns, so "finally" is printed first.
+VERIFY: python
+@end
+
+@q py-025 | Python | easy | no
+Q: What does this code print?
+CODE:
+print(list(map(lambda x: x + 1, [1, 2, 3])))
+OPTIONS:
+* [2, 3, 4]
+- [1, 2, 3]
+- [3, 4, 5]
+- <map object>
+WHY: map applies the function to every item, and list() collects the results.
+VERIFY: python
+@end
+
+@q py-026 | Python | medium | no
+Q: What does this code print?
+CODE:
+print(round(2.5))
+OPTIONS:
+* 2
+- 3
+- 2.5
+- 2.0
+WHY: Python rounds exact halves to the nearest even number, so 2.5 becomes 2.
+VERIFY: python
+@end
+
+@q py-027 | Python | medium | no
+Q: What does this code print?
+CODE:
+print(-7 // 2)
+OPTIONS:
+* -4
+- -3
+- -3.5
+- 3
+WHY: Floor division rounds down towards negative infinity: -3.5 becomes -4.
+VERIFY: python
+@end
+
+@q py-028 | Python | easy | no
+Q: Which exception name does this code print?
+CODE:
+try:
+    "abc"[5]
+except Exception as e:
+    print(type(e).__name__)
+OPTIONS:
+* IndexError
+- KeyError
+- ValueError
+- TypeError
+WHY: Using an index outside a string's length raises IndexError.
+VERIFY: python
+@end
+
+@q py-029 | Python | easy | no
+Q: What does this code print?
+CODE:
+print([0, 1, 2, 3, 4, 5][::2])
+OPTIONS:
+* [0, 2, 4]
+- [1, 3, 5]
+- [0, 1]
+- [5, 3, 1]
+WHY: The step 2 takes every second item starting from the first.
+VERIFY: python
+@end
+
+@q py-030 | Python | medium | no
+Q: What does this code print?
+CODE:
+print(any([0, "", 3]), all([1, 2, 0]))
+OPTIONS:
+* True False
+- True True
+- False False
+- False True
+WHY: any() is True if at least one item is truthy (3 is). all() is False because 0 is falsy.
+VERIFY: python
+@end
