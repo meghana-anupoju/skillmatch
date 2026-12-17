@@ -17,3 +17,7 @@
 - [ ] Skim the Python, SQL and JavaScript questions for wording, difficulty and fairness (answers are already machine-checked), then mark them reviewed with `mark --skill Python` and so on
 - [ ] Try one attempt yourself in each skill (set VERIFICATION_ALLOW_UNREVIEWED=true locally) and tell me if any question feels unfair or unclear
 - [ ] Decide whether 4 of 5, 10 minutes and a 24-hour cooldown feel right for students
+- [ ] Run the app on your computer (README: "Run everything on your computer"), use it in a browser window about phone width (or your phone on the same Wi-Fi), and send me screenshots of every screen plus anything confusing
+- [ ] Follow docs/GOOGLE_SIGNIN_SETUP.md to create the OAuth Client ID in your SkillMatch Google Cloud project and test real Google sign-in
+- [ ] Decide on the real app name, a logo and colours (the app icon is a placeholder)
+- [ ] Check GitHub Actions: there is now a second job for the frontend

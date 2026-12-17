@@ -1,50 +1,37 @@
 # Project status
 
-**Current phase:** 6 (Verification) - backend done. Phases 1-5 also done. Frontend not started.
-**Last updated:** 8 December 2026
+**Current phase:** 7 (PWA frontend) - built and tested without a real browser. Phases 1-6 backend also done.
+**Last updated:** 13 December 2026
 
 ## Done
-- Phase 1: FastAPI app, settings from environment, Google ID-token login, JWT sessions, profile and consent, account deletion, Alembic 0001, Docker files, CI file.
-- Phase 2: resume upload (PDF, DOCX, TXT) and paste, text extraction, consent first, private storage, Alembic 0002.
-- Phase 3: skill taxonomy (160 skills), classical NLP extractor, profile skills API, evaluation script, Alembic 0003.
-- Phase 4: 6 role templates, deterministic match score, job-description matching, explanations, match history, Alembic 0004.
-- Phase 5: study roadmap per match, 114-entry resource library (links checked by the owner: 56 of 56 open), step progress, Alembic 0005.
-- Phase 6: skill verification, Alembic 0006.
-  - 120 questions: 30 each for Python, SQL, JavaScript and Machine Learning, in plain-text files (data/questions_*.txt).
-  - **98 answer keys are machine-checked**: the tests run every Python snippet, every SQL query (on a throwaway SQLite database) and every JavaScript snippet (with Node.js) and compare the real output with the marked answer. This includes 8 numeric ML questions. No wrong key exists today, and a test proves a wrong key would be caught.
-  - **22 conceptual Machine Learning questions cannot be machine-checked.** They need careful human review.
-  - Attempt: 5 random questions from the pool, options shuffled per attempt, 10 minutes (+20 seconds grace), pass mark 4 of 5.
-  - The answer key stays on the server. Before submission the student receives only the question text, code and options.
-  - Starting again while an attempt is open returns the same attempt, so questions cannot be re-rolled.
-  - After a fail or an expired attempt: 24-hour cooldown per skill (HTTP 429 with Retry-After).
-  - Passing sets the skill to confirmed + verified (credit 1.0 in the score), even if it was rejected before. Re-analysing a resume never downgrades it. A verified skill cannot be retaken.
-  - After submission, explanations and correct answers are shown only for questions answered wrong or skipped.
-  - **Only reviewed questions are served.** All 120 start as unreviewed, so in production the feature answers "not available yet" until the owner reviews questions. Development only: VERIFICATION_ALLOW_UNREVIEWED=true.
-  - Review tool: `python -m app.eval.review_questions summary | export | mark`.
-  - Code is never executed on the server: Python/SQL/JavaScript snippets run only in tests and the checker, from files we wrote.
-- 162 automated tests passing. Eleven deliberate code breaks in this phase (pass mark, answer key position, key leaking to students, cooldown, late submissions, serving unreviewed questions, ownership, re-rolling, badge not awarded, double submission, a wrong answer key in the Python bank) each made a test fail.
-- Live run on a real SQLite database with migrations 0001-0006 (up, down, up): production mode refused to start a check with unreviewed questions; development mode ran a full attempt, awarded the badge, showed the skill as verified in the profile, and refused a retake.
+- Phases 1-6 (backend): login and consent, resumes, skill extraction, match score, study plans, skill verification. 168 backend tests.
+- Owner's review edits to the 22 conceptual Machine Learning questions applied (they were already in the working copy when this session started, apparently made by the owner's builder tool); one extra distractor in ml-016 replaced because "the model reveals private data" could be argued to be "data leakage". Answer keys re-checked by running the code: 98 of 98 correct.
+- Slow tests: the test that runs every code question is marked slow and runs with `--runslow` (CI does this).
+- Phase 7, the app screens (frontend/): React + TypeScript + Vite, plain CSS, installable PWA.
+  - Screens: login (Google button + a test login for development), consent, home with a "next step" card, resume (upload or paste, analyze, delete), skills (confirm, remove, add by search), pick a role or paste a job post, match result (score ring, explanation, what you have, what is missing, gaps, make a plan), study plan (weekly steps with status, progress, estimates), verification list, timed quiz (one question at a time, countdown, auto-submit when time is up, review of wrong answers), me (role and year, badges, install button, sign out, delete account with two taps).
+  - Backend addition: `POST /auth/dev-login`, a test login that answers 404 unless DEV_LOGIN_ENABLED=true AND ENVIRONMENT=development. The app refuses to start if DEV_LOGIN_ENABLED is set in any other environment (tested).
+  - Backend fix: the quiz expiry time is always sent with a timezone (SQLite drops it, which would have shifted the timer by 5.5 hours in India). The frontend also reads timezone-less times as UTC. Tests run in India's timezone so a regression shows.
+  - Offline: the app files are cached by a service worker (never the API). The last successful result of each list is saved per user and shown with an "offline" notice. Everything is erased on sign out. Login token is kept in localStorage.
+  - Mobile first: 380 px layout, bottom tab bar, safe-area padding, light and dark mode, 44 px touch targets, labels and roles for screen readers.
+- Tests: 36 frontend tests (API client, routing and consent rules, each screen's main actions, the quiz timer, offline fallback) plus 1 live test that runs the whole student journey with the real API client against the real backend (it passed against a real server). TypeScript strict mode, production build, and a build checker for the manifest, icons, viewport and service worker all pass.
+- Deliberate code breaks: 13 in the frontend (timezone, double submit, sign-out cleanup, consent bypass, wrong 401 handling, wrong button action, test login always visible, no offline fallback, link safety, wrong score text, frozen timer) - all caught after two test gaps were fixed.
+
+## NOT verified (important)
+- **Nobody has looked at the screens.** The build environment has no browser, so layout, colours, spacing, dark mode, the tab bar on a real phone, and the look of the score ring are untested. Run it and send screenshots.
+- Google sign-in button and the real Google login: not tested (needs your OAuth client ID; see docs/GOOGLE_SIGNIN_SETUP.md).
+- Service worker, offline behaviour and "Add to home screen" in a real browser; Lighthouse PWA audit; accessibility audit with a screen reader; iOS Safari.
+- Live Google sign-in on the backend, docker-compose, PostgreSQL, GitHub Actions (including the new frontend job).
+- Taxonomy, role templates, resource library, Python/SQL/JavaScript questions: owner review pending.
 
 ## Known limits
-- **Honest framing is required in the app:** this is a practice-based check, not an official certification.
-- Cheating cannot be fully prevented: no proctoring, so a student can look things up, use another tool, or share screenshots. Pool of 30 and a random draw of 5 only limit it. Revealing the correct answer for wrong questions leaks the bank slowly.
-- Machine-checking proves the answer key, NOT that a question is fair, clear or at the right level. Wording, difficulty and distractors still need a human.
-- The 22 conceptual ML questions are unchecked.
-- Small pool (30 per skill): repeated attempts will see repeats.
-- Only four skills can be verified. No short-answer or coding tasks.
-- Verified status never expires.
-- Role template, taxonomy, extraction and resource-library limits from earlier phases still apply. Extraction accuracy numbers are from synthetic data only.
-- No free-tier limits on matches, roadmaps or attempts yet (planned for Phase 9).
-
-## UNVERIFIED (not proven to work)
-- Live Google sign-in (mocked verifier only), docker-compose, PostgreSQL, GitHub Actions run.
-- Real resumes and real job posts.
-- Taxonomy, role templates, resources and ALL 120 questions: not yet reviewed by the owner.
-- JavaScript answers are machine-checked only where Node.js is installed.
+- No progress timeline or share card yet (Phase 8). No free-tier limits yet (Phase 9).
+- Tab icons are emoji and the app icon is a plain letter S: placeholders until you have a logo.
+- Routes use the address style `/#/skills` (hash routing) so any static host works.
+- Verification questions are practice checks, not certification; there is no proctoring.
+- Extraction accuracy numbers come from synthetic data only.
 
 ## How to run
-See README.md. No new dependencies. `alembic upgrade head`, then `pytest -q` (expect 162 passed; the JavaScript check needs Node.js).
-To try verification locally before reviewing questions: set VERIFICATION_ALLOW_UNREVIEWED=true (development only).
+See README.md ("Run everything on your computer"). Backend: `pytest -q --runslow` (168). Frontend: `npm test`, `npm run build`.
 
 ## Exact next step
-Owner reviews the questions (start with the 22 conceptual ML ones: `python -m app.eval.review_questions export --skill "Machine Learning" > ml_review.md`), then marks them reviewed. After that, Phase 7: the PWA frontend (React + TypeScript) against this API.
+Owner runs the app, tries the whole journey on a phone-sized window, and sends screenshots plus a list of anything confusing. Then Phase 8 (progress timeline and share card) or fixes from that feedback.

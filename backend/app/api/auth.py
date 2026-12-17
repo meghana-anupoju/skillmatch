@@ -14,7 +14,8 @@ from app.models.skill import ProfileSkill
 from app.models.verification import VerificationAttempt
 from app.models.user import User
 from app.services import storage
-from app.schemas.auth import GoogleLoginRequest, ProfileUpdate, TokenResponse, UserOut
+from app.core.config import get_settings
+from app.schemas.auth import DevLoginRequest, GoogleLoginRequest, ProfileUpdate, TokenResponse, UserOut
 from app.services.google_verifier import GoogleTokenError
 
 router = APIRouter()
@@ -35,6 +36,21 @@ def google_login(body: GoogleLoginRequest, db: Session = Depends(get_db),
     else:
         user.email, user.name = identity.email, identity.name
     db.commit()
+    return TokenResponse(access_token=create_access_token(user.id), user=UserOut.model_validate(user))
+
+
+@router.post("/auth/dev-login", response_model=TokenResponse)
+def dev_login(body: DevLoginRequest, db: Session = Depends(get_db)):
+    """Test login for local development only. Answers 404 unless DEV_LOGIN_ENABLED=true in development."""
+    s = get_settings()
+    if not (s.dev_login_enabled and s.environment == "development"):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Not Found")
+    sub = f"dev:{body.email.lower()}"   # cannot collide with real Google ids, which are numeric
+    user = db.scalar(select(User).where(User.google_sub == sub))
+    if user is None:
+        user = User(google_sub=sub, email=body.email.lower(), name=body.name)
+        db.add(user)
+        db.commit()
     return TokenResponse(access_token=create_access_token(user.id), user=UserOut.model_validate(user))
 
 

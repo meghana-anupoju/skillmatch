@@ -35,3 +35,9 @@
 - 2026-12-08: A running attempt is returned again instead of creating a new one, so questions cannot be re-rolled.
 - 2026-12-08: Passing overrides an earlier rejection of the skill (the student proved it). Verified evidence is never downgraded by re-analysis.
 - 2026-12-08: The server never executes code from question files; execution happens only in tests and the review tools.
+- 2026-12-13: Frontend is React + TypeScript + Vite with plain CSS (no UI library) and hash routing, to keep it small, easy to host anywhere, and easy for a Trusted Web Activity.
+- 2026-12-13: A development-only test login exists so the app can be used before Google is set up. It needs two settings and the app refuses to start with the flag outside development.
+- 2026-12-13: The service worker caches only app files, never API calls. The last good copy of each list is saved per user for offline reading and erased on sign out.
+- 2026-12-13: All server times are treated as UTC in the browser, and the backend sends quiz expiry with a timezone. Tests run in India's timezone.
+- 2026-12-13: Quiz shows one question per screen, auto-submits once when time is up, and warns about unanswered questions.
+- 2026-12-13: Delete actions (resume, account) need two taps instead of a pop-up dialog, which behaves badly in installed apps.

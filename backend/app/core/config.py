@@ -1,7 +1,7 @@
 """Application settings, read from environment variables (never hardcode secrets)."""
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     # Needed only for live Google sign-in; tests use a mocked verifier.
     google_client_id: str = ""
     cors_origins: str = "http://localhost:5173"
+    # Development-only test login. Off by default and refused outside ENVIRONMENT=development.
+    dev_login_enabled: bool = False
     # Resume intake limits
     upload_dir: str = "./uploads"
     max_upload_bytes: int = 5 * 1024 * 1024
@@ -32,6 +34,12 @@ class Settings(BaseSettings):
     verification_minutes: int = 10
     verification_cooldown_hours: int = 24
     verification_grace_seconds: int = 20
+
+    @model_validator(mode="after")
+    def _no_dev_login_in_production(self):
+        if self.dev_login_enabled and self.environment != "development":
+            raise ValueError("DEV_LOGIN_ENABLED is only allowed when ENVIRONMENT=development")
+        return self
 
 
 @lru_cache

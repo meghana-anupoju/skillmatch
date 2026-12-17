@@ -23,6 +23,7 @@ def test_ids_are_unique_and_nothing_is_marked_reviewed_until_the_owner_reviews_i
     assert not any(q.reviewed for q in bank)
 
 
+@pytest.mark.slow
 def test_every_code_question_answer_key_matches_what_the_code_really_does():
     """Runs Python, SQL and (if installed) JavaScript for every code question."""
     setups, wrong, ran = get_setups(), [], 0

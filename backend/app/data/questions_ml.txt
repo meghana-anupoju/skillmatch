@@ -16,7 +16,7 @@ print(f"{(40 + 30) / 100:.0%}")
 @end
 
 @q ml-002 | Machine Learning | medium | no
-Q: Using the same results (TP = 40, TN = 30, FP = 10, FN = 20), what is the precision?
+Q: A classifier has TP = 40, TN = 30, FP = 10 and FN = 20. What is its precision?
 OPTIONS:
 * 80%
 - 70%
@@ -29,7 +29,7 @@ print(f"{40 / (40 + 10):.0%}")
 @end
 
 @q ml-003 | Machine Learning | medium | no
-Q: Using the same results (TP = 40, TN = 30, FP = 10, FN = 20), what is the recall, rounded to the nearest whole percent?
+Q: A classifier has TP = 40, TN = 30, FP = 10 and FN = 20. What is its recall, rounded to the nearest whole percent?
 OPTIONS:
 * 67%
 - 80%
@@ -56,7 +56,7 @@ print(f"{2 * p * r / (p + r):.0%}")
 @end
 
 @q ml-005 | Machine Learning | easy | no
-Q: You have 1,000 rows and use a 80/20 train/test split. How many rows are in the test set?
+Q: You have 1,000 rows and use an 80/20 train/test split. How many rows are in the test set?
 OPTIONS:
 * 200
 - 800
@@ -113,8 +113,8 @@ Q: What is overfitting?
 OPTIONS:
 * The model does very well on training data but poorly on new, unseen data
 - The model does poorly on both training data and new data
-- The model trains too quickly
-- The model uses too little training data to start
+- The model uses too few features to capture the trend
+- The model performs better on new data than on its training data
 WHY: An overfit model has memorised details and noise of the training data instead of learning general patterns.
 @end
 
@@ -134,7 +134,7 @@ OPTIONS:
 * Supervised learning
 - Unsupervised learning
 - Clustering
-- Dimensionality reduction
+- Reinforcement learning
 WHY: Supervised learning learns from examples that already have the right answer attached.
 @end
 
@@ -179,13 +179,13 @@ WHY: The test set must stay unseen until the end so that it gives an honest esti
 @end
 
 @q ml-016 | Machine Learning | medium | no
-Q: What is data leakage?
+Q: In model training and evaluation, what is data leakage?
 OPTIONS:
-* Information from outside the training data, such as test data, is used while training, so results look better than they will be in reality
-- Training data is lost because of a software crash
-- The model reveals private data to users
+* Test or future information is accidentally used during training, inflating scores
+- The training set is too small for the model to learn from
+- Features are on very different scales
 - The data contains missing values
-WHY: Leakage lets the model "cheat", so measured performance is too optimistic.
+WHY: Leakage lets the model 'cheat', so measured performance is too optimistic.
 @end
 
 @q ml-017 | Machine Learning | medium | no
@@ -202,9 +202,9 @@ WHY: Regularisation adds a penalty for large or complex model parameters, which 
 Q: What can happen if the learning rate in gradient descent is set too high?
 OPTIONS:
 * Training can overshoot the minimum and fail to converge
-- Training always finds the best possible model faster
+- Training moves too slowly and gets stuck before reaching the minimum
+- The loss always decreases smoothly to zero
 - The model automatically stops overfitting
-- Nothing, the learning rate does not affect results
 WHY: Very large steps can jump over the minimum, so the loss may bounce around or grow.
 @end
 
@@ -221,11 +221,11 @@ WHY: k-NN relies on distances, so a feature with large numbers can dominate. Tre
 @q ml-020 | Machine Learning | hard | no
 Q: In the bias-variance trade-off, which description fits a model with high variance?
 OPTIONS:
-* It is very flexible and changes a lot with small changes in the training data, so it tends to overfit
+* It is very flexible, so its predictions change a lot with different training samples
 - It is very simple and consistently misses the pattern
-- It always has high accuracy
-- It does not use the training data
-WHY: High variance means the model is too sensitive to the particular training sample.
+- It performs equally well on training data and on new data
+- Its predictions never change when the training data changes
+WHY: High variance means the model is too sensitive to the particular training sample, which leads to overfitting.
 @end
 
 @q ml-021 | Machine Learning | easy | no
@@ -261,9 +261,9 @@ WHY: With imbalanced classes, predicting the majority class every time can give 
 @q ml-024 | Machine Learning | easy | no
 Q: What does gradient descent do?
 OPTIONS:
-* It repeatedly adjusts model parameters in the direction that reduces the loss
-- It randomly picks the best model
-- It removes outliers from the data
+* It repeatedly updates parameters in the direction that reduces the loss
+- It tests every parameter combination on a grid
+- It standardises feature values before training
 - It splits the data into folds
 WHY: It follows the slope of the loss function downhill, step by step.
 @end
@@ -281,7 +281,7 @@ WHY: The validation set guides choices during development, which keeps the test 
 @q ml-026 | Machine Learning | medium | no
 Q: How does a random forest make a prediction?
 OPTIONS:
-* It combines the predictions of many decision trees trained on random samples of the data
+* It combines many decision trees trained on random samples of the data
 - It uses one very deep decision tree
 - It draws a straight line through the data
 - It finds the nearest single neighbour
@@ -293,8 +293,8 @@ Q: In neural network training, what is an epoch?
 OPTIONS:
 * One full pass through the entire training dataset
 - One update of a single weight
+- One pass over a single mini-batch
 - One layer of the network
-- The time taken to make one prediction
 WHY: After one epoch the model has seen every training example once.
 @end
 
@@ -311,7 +311,7 @@ WHY: Randomly switching off neurons stops the network from relying too much on a
 @q ml-029 | Machine Learning | medium | no
 Q: What is the main advantage of k-fold cross-validation over a single train/validation split?
 OPTIONS:
-* It gives a more reliable performance estimate by using several different splits
+* It gives a more reliable estimate by using several different splits
 - It always makes the model more accurate
 - It needs less data
 - It removes the need for a test set
@@ -323,7 +323,7 @@ Q: A model screens for a serious disease, and missing a sick patient is very cos
 OPTIONS:
 * Recall
 - Precision
-- Accuracy on healthy patients only
-- Training time
+- Specificity
+- Mean squared error
 WHY: Recall measures how many of the truly sick patients the model finds, so it penalises false negatives.
 @end

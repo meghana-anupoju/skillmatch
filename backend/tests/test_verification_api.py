@@ -210,3 +210,13 @@ def test_delete_account_removes_attempts(client):
     assert client.delete("/account", headers=ha).status_code == 204
     with client.app.state.Session() as db:
         assert db.scalar(select(func.count()).select_from(VerificationAttempt)) == 1
+
+
+def test_expiry_time_always_carries_a_timezone_even_when_the_database_drops_it(client):
+    """SQLite stores times without a timezone. A phone must still read them as UTC."""
+    h = login_with_consent(client)
+    first = start(client, h).json()
+    again = start(client, h).json()                       # re-read from the database
+    for body in (first, again):
+        assert body["expires_at"].endswith("Z") or body["expires_at"].endswith("+00:00")
+    assert first["expires_at"] == again["expires_at"]

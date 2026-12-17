@@ -28,3 +28,8 @@ class ProfileUpdate(BaseModel):
     target_role: str | None = Field(default=None, max_length=100)
     college_year: int | None = Field(default=None, ge=1, le=6)
     consent: bool | None = None
+
+
+class DevLoginRequest(BaseModel):
+    email: str = Field(min_length=3, max_length=120, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    name: str = Field(default="Test Student", max_length=100)

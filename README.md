@@ -36,3 +36,29 @@ The library is `backend/app/data/resources.txt`. All entries are unreviewed. Che
 
 ## Verification questions
 Questions live in `backend/app/data/questions_*.txt` and are served only when marked reviewed. Tools: `python -m app.eval.verify_questions` (checks answer keys by running the code) and `python -m app.eval.review_questions summary|export|mark`. For local testing only: set `VERIFICATION_ALLOW_UNREVIEWED=true`.
+
+## Run everything on your computer (Windows PowerShell)
+
+Terminal 1, the backend:
+```
+cd backend
+.\.venv\Scripts\activate
+$env:JWT_SECRET="a-random-string-of-at-least-32-characters"
+$env:ENVIRONMENT="development"
+$env:DEV_LOGIN_ENABLED="true"
+$env:VERIFICATION_ALLOW_UNREVIEWED="true"
+alembic upgrade head
+uvicorn app.main:app --reload
+```
+Terminal 2, the app screens:
+```
+cd frontend
+copy .env.example .env.local
+npm install
+npm run dev
+```
+Open http://localhost:5173 and use the "Test login". The three DEV and ENVIRONMENT settings above are for your own computer only. The backend refuses to start with DEV_LOGIN_ENABLED outside development.
+
+Tests: `cd frontend && npm test` (36 tests), `npm run build` (type check, build, and PWA check). To test against the real backend: start it as above, then `$env:SMOKE_API_URL="http://localhost:8000"; npx vitest run smoke`.
+
+Google sign-in: see docs/GOOGLE_SIGNIN_SETUP.md.

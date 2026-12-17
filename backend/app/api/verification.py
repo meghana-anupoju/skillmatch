@@ -77,7 +77,7 @@ def verifiable_skills(user: User = Depends(require_consent), db: Session = Depen
 
 def _start_out(a: VerificationAttempt) -> StartOut:
     s = get_settings()
-    return StartOut(attempt_id=a.id, skill=a.skill, expires_at=a.expires_at,
+    return StartOut(attempt_id=a.id, skill=a.skill, expires_at=_aware(a.expires_at),
                     time_limit_minutes=s.verification_minutes, pass_correct=s.verification_pass_correct,
                     questions=public_view(json.loads(a.questions_json)))
 

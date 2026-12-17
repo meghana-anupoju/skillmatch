@@ -73,3 +73,21 @@ def login_with_consent(client, token="token-alice-0001") -> dict:
     h = login(client, token)
     assert client.patch("/auth/me", headers=h, json={"consent": True}).status_code == 200
     return h
+
+
+def pytest_addoption(parser):
+    parser.addoption("--runslow", action="store_true", default=False,
+                     help="also run slow tests (for example the one that executes every code question)")
+
+
+def pytest_configure(config):
+    config.addinivalue_line("markers", "slow: slow test, skipped unless --runslow is given")
+
+
+def pytest_collection_modifyitems(config, items):
+    if config.getoption("--runslow"):
+        return
+    skip = pytest.mark.skip(reason="slow test: run with --runslow (always do this after editing questions)")
+    for item in items:
+        if "slow" in item.keywords:
+            item.add_marker(skip)

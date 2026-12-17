@@ -1,5 +1,6 @@
 # Changelog
 ## Unreleased
+- Phase 7: installable PWA frontend (login, consent, resume, skills, match, study plan, verification quiz, settings), dev-only test login, quiz timezone fix
 - Phase 6: skill verification (Python, SQL, JavaScript, Machine Learning), 120 questions, badges feed the score
 - Phase 5: study roadmap per match, curated resource library, step progress, link checker
 - Phase 4: role templates, deterministic match score, job-description matching, explanations, match history
